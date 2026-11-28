@@ -1,2 +1,2 @@
-export const appName = '中测国招'
-export const appDescription = '中测国招招聘门户，提供职位投递、企业招聘、校招活动与通知公告等服务。'
+export const appName = '中测易聘'
+export const appDescription = '中测易聘提供职位搜索、企业招聘、校园招聘、招考公告和人才测评，帮求职者找工作，帮用人单位找人才。'

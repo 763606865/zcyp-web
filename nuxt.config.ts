@@ -52,7 +52,7 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      siteName: process.env.NUXT_PUBLIC_SITE_NAME || '中测易招',
+      siteName: process.env.NUXT_PUBLIC_SITE_NAME || '中测易聘',
       apiBaseUrl: process.env.NUXT_PUBLIC_API_BASE_URL || '',
       imBaseUrl: process.env.NUXT_IM_BASE_URL || process.env.NUXT_PUBLIC_IM_BASE_URL || '',
       useMock: process.env.NUXT_PUBLIC_USE_MOCK || 'true',

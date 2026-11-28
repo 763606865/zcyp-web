@@ -5,6 +5,7 @@ import { ApiRequestError, delJson, getJson, postJson, resolveAssetUrl } from '~/
 import { getResumeList } from '~/services/resume'
 import { useMetaStore } from '~/stores/meta'
 import { pushGlobalNotice } from '~/utils/notice'
+import { joinSeoText } from '~/utils/page-seo'
 
 definePageMeta({
   layout: 'home',
@@ -131,6 +132,43 @@ watch([companyId, filterProvinceCode, filterCityCode, filterEmploymentType, filt
 
 const companyProfile = computed(() => company.value?.profile || null)
 const companyName = computed(() => company.value?.name || company.value?.display_name || '企业名称')
+
+useRecordPageSeo(
+  () => `company-share-${companyId.value}`,
+  async () => {
+    if (!companyId.value)
+      return null
+
+    const response = await getJson<{ data?: { company?: {
+      name?: string
+      display_name?: string
+      address?: string | null
+      profile?: {
+        introduction?: string | null
+        display_logo?: string | null
+        logo?: string | null
+        nature_type_label?: string | null
+        scale_type_label?: string | null
+      } | null
+    } | null } }>(`/rc/talent/companies/${companyId.value}`)
+    return response.data?.company || null
+  },
+  (record) => {
+    const current = record || company.value
+    const name = current?.name || current?.display_name
+    return {
+      title: name || '企业详情',
+      description: joinSeoText([
+        current?.profile?.nature_type_label,
+        current?.profile?.scale_type_label,
+        current?.address,
+        current?.profile?.introduction,
+      ]) || '查看企业介绍、工作地点和正在招聘的职位。',
+      image: resolveAssetUrl(current?.profile?.display_logo || current?.profile?.logo || ''),
+    }
+  },
+)
+
 const companyLogo = computed(() => resolveAssetUrl(companyProfile.value?.display_logo || companyProfile.value?.logo || ''))
 const companyAlbums = computed(() => {
   const rawAlbums = company.value?.albums || company.value?.company_albums || companyProfile.value?.albums || []

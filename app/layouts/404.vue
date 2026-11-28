@@ -1,8 +1,5 @@
 <script setup lang="ts">
 const router = useRouter()
-useHead({
-  title: '页面未找到',
-})
 </script>
 
 <template>

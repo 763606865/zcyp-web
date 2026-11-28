@@ -17,11 +17,6 @@ definePageMeta({
   hidePortalSearchRow: true,
 })
 
-useSeoMeta({
-  title: '充值中心 - 中测易聘',
-  description: '中测易聘会员与增值服务套餐',
-})
-
 const userStore = useUserStore()
 const plans = ref<RcBizPlan[]>([])
 const isLoading = ref(true)

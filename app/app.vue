@@ -1,18 +1,16 @@
 <script setup lang="ts">
-import { appDescription, appName } from '~/constants'
 import { getAuthMe } from '~/services/auth'
 import { ApiRequestError, resolveAssetUrl } from '~/services/http'
 import { getUnreadCount } from '~/services/notification'
 import { consumeGlobalNotice } from '~/utils/notice'
-import { buildCanonicalUrl, isNotFoundLayout, isPrivateSeoPath } from '~/utils/seo-indexing'
+import { formatShareTitle, preferSeoCopy, resolvePageSeo } from '~/utils/page-seo'
+import { buildCanonicalUrl, isNotFoundLayout, isPrivateSeoPath, normalizeIndexablePath } from '~/utils/seo-indexing'
 
 const userStore = useUserStore()
 const pageDataStore = usePageDataStore()
 const unreadCount = useUnreadCount()
 const siteConfig = computed(() => pageDataStore.siteConfig)
 const runtimeConfig = useRuntimeConfig()
-const pageTitle = computed(() => siteConfig.value?.seo_title || siteConfig.value?.name || appName)
-const pageDescription = computed(() => siteConfig.value?.seo_description || appDescription)
 const faviconUrl = computed(() => resolveAssetUrl(siteConfig.value?.favicon) || '/favicon.ico')
 const cnzzKey = computed(() => String(runtimeConfig.public.cnzzKey || ''))
 const globalNotice = ref('')
@@ -21,6 +19,23 @@ const hasInitialPoll = ref(false)
 const showNewNotifyModal = ref(false)
 const router = useRouter()
 const route = useRoute()
+const routeSeo = computed(() => {
+  if (isNotFoundLayout(route.meta.layout)) {
+    return {
+      title: '页面未找到',
+      description: '你访问的页面不存在，或这个地址已经失效。',
+    }
+  }
+
+  const copy = resolvePageSeo(route.path)
+  if (normalizeIndexablePath(route.path) !== '/')
+    return copy
+
+  return {
+    title: preferSeoCopy(siteConfig.value?.seo_title, copy.title),
+    description: preferSeoCopy(siteConfig.value?.seo_description, copy.description),
+  }
+})
 
 let pollTimer: ReturnType<typeof setInterval> | null = null
 
@@ -109,10 +124,9 @@ watch(() => userStore.authHeader, (val) => {
     stopPolling()
 })
 
-useSeoMeta({
-  title: () => pageTitle.value,
-  description: () => pageDescription.value,
-  themeColor: '#ffa500',
+usePageSeo({
+  title: () => routeSeo.value.title,
+  description: () => routeSeo.value.description,
 })
 
 useHead(() => {
@@ -127,13 +141,17 @@ useHead(() => {
     link.push({ key: 'canonical', rel: 'canonical', href: buildCanonicalUrl(path) })
 
   return {
+    titleTemplate: (title?: string) => formatShareTitle(title),
     htmlAttrs: {
       lang: 'zh-CN',
     },
     link,
-    meta: blocked
-      ? [{ key: 'robots', name: 'robots', content: 'noindex, nofollow' }]
-      : [],
+    meta: [
+      { key: 'theme-color-brand', name: 'theme-color', content: '#ffa500' },
+      ...(blocked
+        ? [{ key: 'robots', name: 'robots', content: 'noindex, nofollow' }]
+        : []),
+    ],
     script: cnzzKey.value
       ? [{ src: `https://v1.cnzz.com/z_stat.php?id=${cnzzKey.value}&web_id=${cnzzKey.value}`, async: true, defer: true }]
       : [],

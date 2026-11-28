@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ApiRequestError, resolveAssetUrl } from '~/services/http'
 import { getTalentAnnouncementDetail } from '~/services/talent-announcements'
+import { toPlainSeoText } from '~/utils/page-seo'
 
 const DANGEROUS_HTML_BLOCK_RE = /<(script|style|iframe|object|embed|form)[^>]*>[\s\S]*?<\/\1\s*>/gi
 const DANGEROUS_HTML_TAG_RE = /<(script|style|iframe|object|embed|form)[^>]*>/gi
@@ -33,6 +34,12 @@ const { data: announcement, pending, error } = await useAsyncData(
 )
 
 const coverUrl = computed(() => resolveAssetUrl(announcement.value?.display_cover || announcement.value?.cover || ''))
+
+usePageSeo({
+  title: () => announcement.value?.title || '招聘公告',
+  description: () => toPlainSeoText(announcement.value?.summary || announcement.value?.content) || '查看公告正文、报名条件和报名时间。',
+  image: () => coverUrl.value,
+})
 const safeContent = computed(() => sanitizeAnnouncementHtml(announcement.value?.content))
 const statusClass = computed(() => {
   const status = announcement.value?.apply_status || ''
