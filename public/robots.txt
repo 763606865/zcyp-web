@@ -1,2 +1,8 @@
 User-agent: *
-Allow: /
+Disallow: /login
+Disallow: /campus
+Disallow: /employer
+Disallow: /profile
+Disallow: /im
+
+Sitemap: https://www.easyzp.com/sitemap.xml

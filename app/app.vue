@@ -4,6 +4,7 @@ import { getAuthMe } from '~/services/auth'
 import { ApiRequestError, resolveAssetUrl } from '~/services/http'
 import { getUnreadCount } from '~/services/notification'
 import { consumeGlobalNotice } from '~/utils/notice'
+import { buildCanonicalUrl, isNotFoundLayout, isPrivateSeoPath } from '~/utils/seo-indexing'
 
 const userStore = useUserStore()
 const pageDataStore = usePageDataStore()
@@ -19,6 +20,7 @@ const prevUnreadCount = ref(0)
 const hasInitialPoll = ref(false)
 const showNewNotifyModal = ref(false)
 const router = useRouter()
+const route = useRoute()
 
 let pollTimer: ReturnType<typeof setInterval> | null = null
 
@@ -113,15 +115,30 @@ useSeoMeta({
   themeColor: '#ffa500',
 })
 
-useHead(() => ({
-  link: [
+useHead(() => {
+  const path = route.path || '/'
+  const blocked = isPrivateSeoPath(path) || isNotFoundLayout(route.meta.layout)
+  const link = [
     { key: 'favicon', rel: 'icon', href: faviconUrl.value },
     { key: 'shortcut-icon', rel: 'shortcut icon', href: faviconUrl.value },
-  ],
-  script: cnzzKey.value
-    ? [{ src: `https://v1.cnzz.com/z_stat.php?id=${cnzzKey.value}&web_id=${cnzzKey.value}`, async: true, defer: true }]
-    : [],
-}))
+  ]
+
+  if (!blocked)
+    link.push({ key: 'canonical', rel: 'canonical', href: buildCanonicalUrl(path) })
+
+  return {
+    htmlAttrs: {
+      lang: 'zh-CN',
+    },
+    link,
+    meta: blocked
+      ? [{ key: 'robots', name: 'robots', content: 'noindex, nofollow' }]
+      : [],
+    script: cnzzKey.value
+      ? [{ src: `https://v1.cnzz.com/z_stat.php?id=${cnzzKey.value}&web_id=${cnzzKey.value}`, async: true, defer: true }]
+      : [],
+  }
+})
 </script>
 
 <template>
