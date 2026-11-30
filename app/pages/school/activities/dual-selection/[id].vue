@@ -4,6 +4,7 @@ import { getSchoolActivityCompanies, getSchoolActivityDetail } from '~/services/
 import { applySchoolActivity, getMySchoolApplication } from '~/services/company'
 import { resolveAssetUrl } from '~/services/http'
 import { pushGlobalNotice } from '~/utils/notice'
+import { buildActivityShareSeo } from '~/utils/page-seo'
 
 definePageMeta({
   layout: 'home',
@@ -112,6 +113,23 @@ const { data: approvedCompaniesPage, pending: companiesPending } = await useAsyn
 )
 
 const coverUrl = computed(() => resolveAssetUrl(detail.value?.display_cover_image || detail.value?.cover_image || ''))
+
+useRecordPageSeo(
+  () => `school-activity-share-${activityId.value}`,
+  async () => {
+    if (!activityId.value)
+      return null
+    return await getSchoolActivityDetail(activityId.value)
+  },
+  (record) => {
+    const current = record || detail.value
+    const seo = buildActivityShareSeo(current, '双选会详情', '查看双选会时间、参会企业和在招职位。')
+    return {
+      ...seo,
+      image: resolveAssetUrl(current?.display_cover_image || current?.cover_image || ''),
+    }
+  },
+)
 const activityModeLabel = computed(() => detail.value?.activity_mode_label || '线上')
 const statusLabel = computed(() => detail.value?.business_status_label || detail.value?.status_label || '进行中')
 const activityTimeLabel = computed(() => formatDateRange(detail.value?.start_time, detail.value?.end_time, '时间待定'))

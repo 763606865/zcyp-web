@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import type { AnnouncementDetail } from '~/types/recruitment'
 import { mockAnnouncementDetail } from '~/mock/recruitment'
+import { getJson } from '~/services/http'
 import { getAnnouncementDetail } from '~/services/recruitment'
+import { toPlainSeoText } from '~/utils/page-seo'
 
 definePageMeta({
   layout: 'home',
@@ -63,6 +65,22 @@ const registrationUrl = computed(() => {
 function formatFieldLabel(key: string) {
   return displayFieldLabels[key] || key.replaceAll('_', ' ')
 }
+
+useRecordPageSeo(
+  () => `announcement-share-${String(route.params.id || '')}`,
+  async () => {
+    const id = String(route.params.id || '')
+    if (!id)
+      return null
+
+    const response = await getJson<{ data?: AnnouncementDetail }>(`/cms/announcements/${id}`)
+    return response.data || null
+  },
+  record => ({
+    title: record?.title || '公告详情',
+    description: toPlainSeoText(record?.summary || record?.sub_title) || '查看招聘公告的报名时间、招聘岗位和报名方式。',
+  }),
+)
 
 function formatFieldValue(value: unknown): string {
   if (value === null || value === undefined || value === '')

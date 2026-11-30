@@ -2,6 +2,7 @@
 import type { SchoolActivityApprovedCompaniesPage } from '~/services/cms'
 import { getSchoolActivityCompanies, getSchoolActivityDetail } from '~/services/cms'
 import { resolveAssetUrl } from '~/services/http'
+import { buildActivityShareSeo } from '~/utils/page-seo'
 
 definePageMeta({
   layout: 'home',
@@ -106,6 +107,23 @@ const { data: approvedCompaniesPage, pending: jobsPending } = await useAsyncData
 )
 
 const coverUrl = computed(() => resolveAssetUrl(detail.value?.display_cover_image || detail.value?.cover_image || ''))
+
+useRecordPageSeo(
+  () => `school-activity-share-${activityId.value}`,
+  async () => {
+    if (!activityId.value)
+      return null
+    return await getSchoolActivityDetail(activityId.value)
+  },
+  (record) => {
+    const current = record || detail.value
+    const seo = buildActivityShareSeo(current, '宣讲会详情', '查看宣讲会时间、地点、介绍和参会企业。')
+    return {
+      ...seo,
+      image: resolveAssetUrl(current?.display_cover_image || current?.cover_image || ''),
+    }
+  },
+)
 const presentationLogoUrl = computed(() => {
   const companies = detail.value?.companies
   const creator = Array.isArray(companies) ? companies[0] : companies

@@ -6,8 +6,9 @@ definePageMeta({
 import type { InviteActivityDetail } from '~/services/cms'
 import { NSelect } from 'naive-ui'
 import { getInviteActivityDetail, submitInviteCompany, submitInviteSchool } from '~/services/cms'
-import { ApiRequestError } from '~/services/http'
+import { ApiRequestError, resolveAssetUrl } from '~/services/http'
 import { pushGlobalNotice } from '~/utils/notice'
+import { buildActivityShareSeo, toPlainSeoText } from '~/utils/page-seo'
 
 const route = useRoute()
 const userStore = useUserStore()
@@ -76,6 +77,24 @@ async function loadActivity() {
 }
 
 onMounted(loadActivity)
+
+useRecordPageSeo(
+  () => `invite-share-${inviteCode.value}`,
+  async () => {
+    if (!inviteCode.value)
+      return null
+    return await getInviteActivityDetail(inviteCode.value)
+  },
+  (record) => {
+    const activity = record?.activity || data.value?.activity
+    const seo = buildActivityShareSeo(activity, '活动邀请', '查看校园招聘活动邀请，并提交企业或学校的参会信息。')
+    return {
+      ...seo,
+      description: toPlainSeoText(record?.invitation_message || data.value?.invitation_message) || seo.description,
+      image: resolveAssetUrl(activity?.display_cover_image || activity?.cover_image || ''),
+    }
+  },
+)
 
 function formatDate(d: string | null) {
   if (!d)

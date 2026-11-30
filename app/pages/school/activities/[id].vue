@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { getSchoolActivityDetail } from '~/services/cms'
 import { applySchoolActivity, getMySchoolApplication } from '~/services/company'
+import { resolveAssetUrl } from '~/services/http'
 import { pushGlobalNotice } from '~/utils/notice'
+import { buildActivityShareSeo } from '~/utils/page-seo'
 
 definePageMeta({
   layout: 'home',
@@ -75,6 +77,23 @@ watch([detail, isEmployer], async ([activity, employer]) => {
   if (activity && employer)
     await checkApplication()
 }, { immediate: true })
+
+useRecordPageSeo(
+  () => `school-activity-share-${activityId.value}`,
+  async () => {
+    if (!activityId.value)
+      return null
+    return await getSchoolActivityDetail(activityId.value)
+  },
+  (record) => {
+    const current = record || detail.value
+    const seo = buildActivityShareSeo(current, '校园活动详情', '查看活动时间、主办方和参与方式。')
+    return {
+      ...seo,
+      image: resolveAssetUrl(current?.display_cover_image || current?.cover_image || ''),
+    }
+  },
+)
 </script>
 
 <template>
