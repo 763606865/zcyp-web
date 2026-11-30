@@ -2,6 +2,10 @@
 definePageMeta({
   layout: '404',
 })
+
+const event = useRequestEvent()
+if (event)
+  setResponseStatus(event, 404)
 </script>
 
 <template>
