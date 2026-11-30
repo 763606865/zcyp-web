@@ -64,6 +64,21 @@ export default defineNuxtConfig({
   // Nuxt's internal package aliases (for example #internal/nuxt/paths).
   buildDir: process.env.NODE_ENV === 'production' ? '.nuxt-build' : '.nuxt',
 
+  // Private screens stay crawlable so this header is seen. `Allow: /` in
+  // robots.txt does not override X-Robots-Tag.
+  routeRules: {
+    '/login': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
+    '/login/**': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
+    '/identity': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
+    '/identity/**': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
+    '/resume': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
+    '/resume/**': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
+    '/base_info/jobseeker': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
+    '/base_info/jobseeker/**': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
+    '/employer': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
+    '/employer/**': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
+  },
+
   devServer: {
     host: '127.0.0.1',
     port: 3000,
