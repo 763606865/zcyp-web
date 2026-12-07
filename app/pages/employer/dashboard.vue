@@ -89,12 +89,19 @@ function getResume(item: InterviewItem) {
   return item.application?.resume ?? null
 }
 
+function toSalaryNumber(value: number | string | null | undefined) {
+  if (value == null || value === '')
+    return null
+  const numeric = Number(value)
+  return Number.isFinite(numeric) ? numeric : null
+}
+
 function formatSalary(item: InterviewItem) {
   const resume = getResume(item)
   if (!resume)
     return '-'
-  const min = resume.expected_salary_min
-  const max = resume.expected_salary_max
+  const min = toSalaryNumber(resume.expected_salary_min)
+  const max = toSalaryNumber(resume.expected_salary_max)
   if (min != null && max != null)
     return `${Math.round(min / 1000)}-${Math.round(max / 1000)}K`
   if (min != null)
@@ -334,7 +341,7 @@ onMounted(() => {
           </div>
         </div>
         <div class="mb-[10px] mt-[-1px] bg-[#E6E8EB] h-[1px] w-[100%] relative z-1" />
-        <div ref="scrollEl" class="boxContent overflow-y-auto">
+        <div class="boxContent overflow-y-auto">
           <div v-if="interviewList.length === 0" class="text-[14px] text-[#999999] flex h-full items-center justify-center">
             暂无数据
           </div>

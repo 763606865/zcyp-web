@@ -62,10 +62,30 @@ export default defineNuxtConfig({
       dynamicRender: process.env.NUXT_DYNAMIC_RENDER || 'false',
     },
   },
-  // Keep dev and production artifacts isolated. Reusing one directory lets
+  // Keep production build artifacts out of `.nuxt`. Reusing that directory lets
   // `nuxt build` overwrite a running dev server's Nitro bundle and breaks
   // Nuxt's internal package aliases (for example #internal/nuxt/paths).
-  buildDir: process.env.NODE_ENV === 'production' ? '.nuxt-build' : '.nuxt',
+  // `nuxt prepare` and `nuxt typecheck` also default NODE_ENV to production,
+  // but ESLint and tsconfig read the files those commands write into `.nuxt`,
+  // so this follows the command instead of NODE_ENV.
+  buildDir: process.argv.includes('build') || process.argv.includes('generate')
+    ? '.nuxt-build'
+    : '.nuxt',
+
+  // Private screens stay crawlable so this header is seen. `Allow: /` in
+  // robots.txt does not override X-Robots-Tag.
+  routeRules: {
+    '/login': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
+    '/login/**': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
+    '/identity': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
+    '/identity/**': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
+    '/resume': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
+    '/resume/**': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
+    '/base_info/jobseeker': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
+    '/base_info/jobseeker/**': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
+    '/employer': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
+    '/employer/**': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
+  },
 
   devServer: {
     host: '127.0.0.1',

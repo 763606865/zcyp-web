@@ -1,129 +1,130 @@
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
+import { onMounted, ref } from 'vue'
 
 definePageMeta({
-  layout: "home",
-});
+  layout: 'home',
+})
 
 // 页面内所有 CTA 统一跳转 landing-hub 联系表单，预选「AI简历优化」(product=18)
-const LANDING_HUB_BASE = "https://zcyp-landing-hub.jxhrm.com";
-const consultLink = `${LANDING_HUB_BASE}/contact?product=18&source=zcyp`;
+const LANDING_HUB_BASE = 'https://zcyp-landing-hub.jxhrm.com'
+const consultLink = `${LANDING_HUB_BASE}/contact?product=18&source=zcyp`
 
-const IMG =
-  "https://newpr-develop.oss-cn-hangzhou.aliyuncs.com/zcyp-classroom/hubImages/airesume";
+const IMG
+  = 'https://newpr-develop.oss-cn-hangzhou.aliyuncs.com/zcyp-classroom/hubImages/airesume'
 
 // ===== 数据区 =====
 const stats = [
-  { value: 174000, text: "174,000", suffix: "+", label: "会员使用AI简历服务" },
-  { text: "7 × 24", label: "随时可用的 AI 陪伴" },
-  { text: "3X", label: "面试邀约提升" },
-];
+  { value: 174000, text: '174,000', suffix: '+', label: '会员使用AI简历服务' },
+  { text: '7 × 24', label: '随时可用的 AI 陪伴' },
+  { text: '3X', label: '面试邀约提升' },
+]
 
 // ===== 规划区：左侧四个案例 =====
 const cases = [
   {
     img: `${IMG}/box1-icon1.png`,
-    title: "看见未来",
-    desc: "与AI交流你的目标、期待与顾虑，明确真正想要的职业生活。",
+    title: '看见未来',
+    desc: '与AI交流你的目标、期待与顾虑，明确真正想要的职业生活。',
   },
   {
     img: `${IMG}/box1-icon2.png`,
-    title: "看清自己",
-    desc: "分析你的经验、能力与优势，找到当前最有竞争力的发展基础。",
+    title: '看清自己',
+    desc: '分析你的经验、能力与优势，找到当前最有竞争力的发展基础。',
   },
   {
     img: `${IMG}/box1-icon3.png`,
-    title: "看懂市场",
-    desc: "了解行业趋势、岗位机会与转型门槛，避开高风险选择。",
+    title: '看懂市场',
+    desc: '了解行业趋势、岗位机会与转型门槛，避开高风险选择。',
   },
   {
     img: `${IMG}/box1-icon4.png`,
-    title: "找到路径",
-    desc: "结合目标、现状与市场环境，规划多条可落地的发展路径。",
+    title: '找到路径',
+    desc: '结合目标、现状与市场环境，规划多条可落地的发展路径。',
   },
-];
+]
 
 // ===== 规划区：右侧十年时间轴 =====
 const timeline = [
   {
-    tag: "第1年末",
-    job: "生线运营实习生 · 3~5k/月",
-    desc: "完成职场适应，积累项目经验。",
-    branch: "支线 大厂没转正，去中小企业积累经验。",
+    tag: '第1年末',
+    job: '生线运营实习生 · 3~5k/月',
+    desc: '完成职场适应，积累项目经验。',
+    branch: '支线 大厂没转正，去中小企业积累经验。',
   },
   {
-    tag: "第2年末·主线",
-    job: "运营专员 · 8~12k/月",
-    desc: "独立复杂业务，承担核心指标。",
+    tag: '第2年末·主线',
+    job: '运营专员 · 8~12k/月',
+    desc: '独立复杂业务，承担核心指标。',
   },
   {
-    tag: "第5年末·主线",
-    job: "高级运营 · 18~30k/月",
-    desc: "负责核心业务，开始带团队。",
+    tag: '第5年末·主线',
+    job: '高级运营 · 18~30k/月',
+    desc: '负责核心业务，开始带团队。',
   },
   {
-    tag: "第10年末·主线",
-    job: "运营总监 40~80k/月",
-    desc: "负责业务战略，实现长期发展。",
-    branch: "支线 晋升空间有限，可选择创业。",
+    tag: '第10年末·主线',
+    job: '运营总监 40~80k/月',
+    desc: '负责业务战略，实现长期发展。',
+    branch: '支线 晋升空间有限，可选择创业。',
   },
-];
+]
 
 // ===== AI 改造区：六项能力 =====
 const aiCards = [
-  { icon: `${IMG}/box4-icon1.png`, text: "梳理你的核心优势与职业偏好" },
-  { icon: `${IMG}/box4-icon2.png`, text: "生成可执行的岗位探索建议" },
-  { icon: `${IMG}/box4-icon3.png`, text: "为下一步准备建立优先级" },
-  { icon: `${IMG}/box4-icon4.png`, text: "诊断简历信息缺口与岗位匹配度" },
-  { icon: `${IMG}/box4-icon5.png`, text: "保留真实经历，优化表达结构" },
-  { icon: `${IMG}/box4-icon6.png`, text: "针对不同岗位生成投递版本" },
-];
+  { icon: `${IMG}/box4-icon1.png`, text: '梳理你的核心优势与职业偏好' },
+  { icon: `${IMG}/box4-icon2.png`, text: '生成可执行的岗位探索建议' },
+  { icon: `${IMG}/box4-icon3.png`, text: '为下一步准备建立优先级' },
+  { icon: `${IMG}/box4-icon4.png`, text: '诊断简历信息缺口与岗位匹配度' },
+  { icon: `${IMG}/box4-icon5.png`, text: '保留真实经历，优化表达结构' },
+  { icon: `${IMG}/box4-icon6.png`, text: '针对不同岗位生成投递版本' },
+]
 
 // ===== 数据安全区：四张卡片 =====
 const secCards = [
   {
     icon: `${IMG}/box5-icon1.png`,
-    title: "全程加密保护",
-    desc: "数据在传输、存储及AI处理全流程中加密保护，确保各环节均处于安全状态，防止未授权访问。",
+    title: '全程加密保护',
+    desc: '数据在传输、存储及AI处理全流程中加密保护，确保各环节均处于安全状态，防止未授权访问。',
   },
   {
     icon: `${IMG}/box5-icon2.png`,
-    title: "最小隔离机制",
-    desc: "按用户维度进行数据隔离与权限控制，确保不同用户数据在存储与计算层面完全隔离，不可互通。",
+    title: '最小隔离机制',
+    desc: '按用户维度进行数据隔离与权限控制，确保不同用户数据在存储与计算层面完全隔离，不可互通。',
   },
   {
     icon: `${IMG}/box5-icon3.png`,
-    title: "数据自主可控",
-    desc: "你可随时查看、导出或删除简历与面试记录等数据，系统仅在授权范围内提供相关功能与处理服务。",
+    title: '数据自主可控',
+    desc: '你可随时查看、导出或删除简历与面试记录等数据，系统仅在授权范围内提供相关功能与处理服务。',
   },
   {
     icon: `${IMG}/box5-icon4.png`,
-    title: "合规安全边界",
-    desc: "数据仅用于求职相关功能支持，不用于广告投放、外部共享或无关模型训练，严格限定使用边界。",
+    title: '合规安全边界',
+    desc: '数据仅用于求职相关功能支持，不用于广告投放、外部共享或无关模型训练，严格限定使用边界。',
   },
-];
-const checks = ["最小化收集", "可控的授权范围", "清晰的使用说明"];
+]
+const checks = ['最小化收集', '可控的授权范围', '清晰的使用说明']
 
 // ===== 滚动入场动画 =====
-const pageRef = ref<HTMLElement>();
+const pageRef = ref<HTMLElement>()
 
 onMounted(() => {
-  if (!pageRef.value) return;
+  if (!pageRef.value)
+    return
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          entry.target.classList.add("ar-visible");
-          observer.unobserve(entry.target);
+          entry.target.classList.add('ar-visible')
+          observer.unobserve(entry.target)
         }
-      });
+      })
     },
     { threshold: 0.12 },
-  );
-  pageRef.value.querySelectorAll(".ar-animate").forEach((el) => {
-    observer.observe(el as HTMLElement);
-  });
-});
+  )
+  pageRef.value.querySelectorAll('.ar-animate').forEach((el) => {
+    observer.observe(el as HTMLElement)
+  })
+})
 </script>
 
 <template>
@@ -131,7 +132,9 @@ onMounted(() => {
     <!-- ========== 1. Banner 区 ========== -->
     <section class="ar-banner">
       <div class="ar-container ar-banner-inner">
-        <h1 class="ar-animate">好工作，不该只属于少数人</h1>
+        <h1 class="ar-animate">
+          好工作，不该只属于少数人
+        </h1>
         <p class="ar-banner-desc ar-animate">
           求职路上的迷茫、焦虑、无助，你不必独自面对。橙就未来用 AI
           陪你从找准方向，到拿下理想 Offer。
@@ -141,8 +144,7 @@ onMounted(() => {
           :href="consultLink"
           target="_blank"
           rel="noopener noreferrer"
-          >立即获取帮助</a
-        >
+        >立即获取帮助</a>
       </div>
     </section>
 
@@ -150,16 +152,19 @@ onMounted(() => {
     <section class="ar-stats">
       <div class="ar-container ar-stats-inner">
         <div class="ar-stats-brand ar-animate">
-          <p class="ar-stats-title"><em>橙就未来，</em>让好工作离你更近</p>
-          <p class="ar-stats-sub">求职简历填写，在每个关键节点给予支持</p>
+          <p class="ar-stats-title">
+            <em>橙就未来，</em>让好工作离你更近
+          </p>
+          <p class="ar-stats-sub">
+            求职简历填写，在每个关键节点给予支持
+          </p>
         </div>
         <div v-for="(s, i) in stats" :key="i" class="ar-stat ar-animate">
           <div class="ar-stat-v">
             <span v-if="s.value !== undefined" v-count-up="s.value">{{
               s.text
             }}</span>
-            <span v-else>{{ s.text }}</span
-            ><i v-if="s.suffix">{{ s.suffix }}</i>
+            <span v-else>{{ s.text }}</span><i v-if="s.suffix">{{ s.suffix }}</i>
           </div>
           <div class="ar-stat-l">
             {{ s.label }}
@@ -176,21 +181,25 @@ onMounted(() => {
         </h2>
         <div class="ar-plan-grid">
           <div class="ar-plan-main ar-animate">
-            <h3 class="ar-plan-head">AI简历规划：寻找属于你求职路径</h3>
+            <h3 class="ar-plan-head">
+              AI简历规划：寻找属于你求职路径
+            </h3>
             <div class="ar-case-grid">
               <article
                 v-for="(c, i) in cases"
                 :key="i"
                 class="ar-case ar-animate"
               >
-                <img :src="c.img" :alt="c.title" width="314" height="97" />
+                <img :src="c.img" :alt="c.title" width="314" height="97">
                 <h4>{{ c.title }}</h4>
                 <p>{{ c.desc }}</p>
               </article>
             </div>
           </div>
           <aside class="ar-plan-side ar-animate">
-            <h3 class="ar-plan-head">看清十年后的自己</h3>
+            <h3 class="ar-plan-head">
+              看清十年后的自己
+            </h3>
             <div class="ar-tl">
               <div v-for="(t, i) in timeline" :key="i" class="ar-tl-item">
                 <div class="ar-tl-body">
@@ -231,7 +240,7 @@ onMounted(() => {
           alt="AI 简历生成全流程"
           width="1166"
           height="504"
-        />
+        >
         <div class="ar-flow-cta ar-animate">
           <a
             class="ar-btn ar-flow-cta-btn"
@@ -256,7 +265,7 @@ onMounted(() => {
         </p>
         <div class="ar-ai-grid">
           <div v-for="(a, i) in aiCards" :key="i" class="ar-ai-card ar-animate">
-            <img :src="a.icon" alt="" width="64" height="64" />
+            <img :src="a.icon" alt="" width="64" height="64">
             <p>{{ a.text }}</p>
           </div>
         </div>
@@ -278,7 +287,7 @@ onMounted(() => {
             :key="i"
             class="ar-sec-card ar-animate"
           >
-            <img :src="s.icon" :alt="s.title" width="140" height="131" />
+            <img :src="s.icon" :alt="s.title" width="140" height="131">
             <h3>{{ s.title }}</h3>
             <p>{{ s.desc }}</p>
           </article>
@@ -292,7 +301,9 @@ onMounted(() => {
     <!-- ========== 7. 准备好区 ========== -->
     <section class="ar-ready">
       <div class="ar-container ar-ready-inner">
-        <h2 class="ar-animate">准备好，让好工作离你更近一点</h2>
+        <h2 class="ar-animate">
+          准备好，让好工作离你更近一点
+        </h2>
         <p class="ar-animate">
           从一次简历诊断开始，找到下一步更值得投入的方向。
         </p>
@@ -301,8 +312,7 @@ onMounted(() => {
           :href="consultLink"
           target="_blank"
           rel="noopener noreferrer"
-          >开始我的简历优化计划</a
-        >
+        >开始我的简历优化计划</a>
       </div>
     </section>
   </div>
@@ -316,9 +326,7 @@ onMounted(() => {
   --ar-muted: #6b6b6b;
   /* 与 landing-hub 全站基础样式保持一致，避免迁移后字体/行高走样 */
   color: var(--ar-ink);
-  font-family:
-    Inter, "SF Pro Display", "PingFang SC", "Microsoft YaHei", system-ui,
-    sans-serif;
+  font-family: Inter, 'SF Pro Display', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
   line-height: 1.65;
 }
 
@@ -376,7 +384,7 @@ onMounted(() => {
   display: flex;
   align-items: center;
   background-color: #cbc1b5;
-  background-image: url("https://newpr-develop.oss-cn-hangzhou.aliyuncs.com/zcyp-classroom/hubImages/airesume/bannerbg.png");
+  background-image: url('https://newpr-develop.oss-cn-hangzhou.aliyuncs.com/zcyp-classroom/hubImages/airesume/bannerbg.png');
   background-repeat: no-repeat;
   background-position: center bottom;
   background-size: cover;
@@ -459,7 +467,7 @@ onMounted(() => {
   min-height: 692px;
   padding: 78px 0 88px;
   background-color: #d1d1d2;
-  background-image: url("https://newpr-develop.oss-cn-hangzhou.aliyuncs.com/zcyp-classroom/hubImages/airesume/bg1.png");
+  background-image: url('https://newpr-develop.oss-cn-hangzhou.aliyuncs.com/zcyp-classroom/hubImages/airesume/bg1.png');
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
@@ -551,7 +559,7 @@ onMounted(() => {
   padding-bottom: 0;
 }
 .ar-tl-item::before {
-  content: "";
+  content: '';
   position: absolute;
   left: 4px;
   top: 8px;
@@ -563,7 +571,7 @@ onMounted(() => {
   display: none;
 }
 .ar-tl-item::after {
-  content: "";
+  content: '';
   position: absolute;
   box-sizing: border-box;
   left: 0;
@@ -651,7 +659,7 @@ onMounted(() => {
   padding: 70px 0 76px;
   color: #fff;
   background-color: #af8c3f;
-  background-image: url("https://newpr-develop.oss-cn-hangzhou.aliyuncs.com/zcyp-classroom/hubImages/airesume/bg2.png");
+  background-image: url('https://newpr-develop.oss-cn-hangzhou.aliyuncs.com/zcyp-classroom/hubImages/airesume/bg2.png');
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
@@ -782,7 +790,7 @@ onMounted(() => {
   display: flex;
   align-items: center;
   background-color: #fbdeb5;
-  background-image: url("https://newpr-develop.oss-cn-hangzhou.aliyuncs.com/zcyp-classroom/hubImages/airesume/bg3.png");
+  background-image: url('https://newpr-develop.oss-cn-hangzhou.aliyuncs.com/zcyp-classroom/hubImages/airesume/bg3.png');
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;

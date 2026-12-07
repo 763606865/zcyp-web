@@ -1,9 +1,4 @@
 <script setup lang="ts">
-definePageMeta({
-  layout: 'home',
-  middleware: ['auth', 'identity-required'],
-})
-
 import type { CompanyRecord } from '~/types/company'
 import ResumeField from '~/components/ResumeField.vue'
 import ResumeSelect from '~/components/ResumeSelect.vue'
@@ -12,6 +7,11 @@ import { ApiRequestError } from '~/services/http'
 import { upload } from '~/services/upload'
 import { useMetaStore } from '~/stores/meta'
 import { pushGlobalNotice } from '~/utils/notice'
+
+definePageMeta({
+  layout: 'home',
+  middleware: ['auth', 'identity-required'],
+})
 
 const router = useRouter()
 const userStore = useUserStore()
@@ -216,64 +216,64 @@ await callOnce(async () => {
 
 <template>
   <div class="portal-page pb-12">
-    <section class="mx-auto mt-6 max-w-[1320px] px-4 lg:px-6">
-      <div class="grid gap-6 xl:grid-cols-[280px_minmax(0,1fr)]">
-        <aside class="rounded-[24px] bg-[#fffdf7] px-5 py-5 shadow-[0_14px_30px_rgba(148,92,0,0.08)] ring-1 ring-[#f2e3bc]">
+    <section class="mx-auto mt-6 px-4 max-w-[1320px] lg:px-6">
+      <div class="gap-6 grid xl:grid-cols-[280px_minmax(0,1fr)]">
+        <aside class="px-5 py-5 rounded-[24px] bg-[#fffdf7] ring-1 ring-[#f2e3bc] shadow-[0_14px_30px_rgba(148,92,0,0.08)]">
           <div class="text-[13px] text-[#a27a2b] tracking-[0.14em] uppercase">
             绑定流程
           </div>
           <div class="mt-4 space-y-3">
-            <div class="rounded-[18px] px-4 py-4 ring-1" :class="!stepAdvanced ? 'bg-[linear-gradient(135deg,#fff7e7_0%,#ffefcd_100%)] ring-[#efcf87] shadow-[0_12px_24px_rgba(148,92,0,0.08)]' : 'bg-white ring-[#f2e4c7]'">
+            <div class="px-4 py-4 rounded-[18px] ring-1" :class="!stepAdvanced ? 'bg-[linear-gradient(135deg,#fff7e7_0%,#ffefcd_100%)] ring-[#efcf87] shadow-[0_12px_24px_rgba(148,92,0,0.08)]' : 'bg-white ring-[#f2e4c7]'">
               <div class="text-[12px] text-[#a27a2b] tracking-[0.12em] uppercase">
                 Step 01
               </div>
-              <div class="mt-2 text-[15px] text-[#24180c] font-medium leading-7">
+              <div class="text-[15px] text-[#24180c] leading-7 font-medium mt-2">
                 输入信用代码查询
               </div>
             </div>
-            <div class="rounded-[18px] px-4 py-4 ring-1" :class="stepAdvanced ? 'bg-[linear-gradient(135deg,#fff7e7_0%,#ffefcd_100%)] ring-[#efcf87] shadow-[0_12px_24px_rgba(148,92,0,0.08)]' : 'bg-white ring-[#f2e4c7]'">
+            <div class="px-4 py-4 rounded-[18px] ring-1" :class="stepAdvanced ? 'bg-[linear-gradient(135deg,#fff7e7_0%,#ffefcd_100%)] ring-[#efcf87] shadow-[0_12px_24px_rgba(148,92,0,0.08)]' : 'bg-white ring-[#f2e4c7]'">
               <div class="text-[12px] text-[#a27a2b] tracking-[0.12em] uppercase">
                 Step 02
               </div>
-              <div class="mt-2 text-[15px] text-[#24180c] font-medium leading-7">
+              <div class="text-[15px] text-[#24180c] leading-7 font-medium mt-2">
                 确认信息完成绑定
               </div>
             </div>
           </div>
         </aside>
 
-        <article class="rounded-[24px] bg-white px-6 py-6 shadow-[0_14px_30px_rgba(148,92,0,0.08)] ring-1 ring-[#f1e4c6] lg:px-7 xl:px-8 xl:py-7">
+        <article class="px-6 py-6 rounded-[24px] bg-white ring-1 ring-[#f1e4c6] shadow-[0_14px_30px_rgba(148,92,0,0.08)] lg:px-7 xl:px-8 xl:py-7">
           <div class="mb-5">
             <div class="text-[13px] text-[#a27a2b] tracking-[0.14em] uppercase">
               当前步骤
             </div>
-            <div class="mt-2 text-[28px] text-[#24180c] font-semibold">
+            <div class="text-[28px] text-[#24180c] font-semibold mt-2">
               {{ stepAdvanced ? (isCompanyFound ? '企业已注册 — 确认绑定' : '企业未注册 — 填写信息') : '企业绑定' }}
             </div>
-            <div class="mt-2 text-[14px] text-[#6f6556] leading-7">
+            <div class="text-[14px] text-[#6f6556] leading-7 mt-2">
               输入统一社会信用代码，系统自动判断企业是否已注册。
             </div>
           </div>
-          <div v-if="lookUpError" class="mb-5 rounded-[16px] bg-[#fff2ef] px-4 py-3 text-[13px] text-[#c24d2c] leading-6 ring-1 ring-[#f4cabd]">
+          <div v-if="lookUpError" class="text-[13px] text-[#c24d2c] leading-6 mb-5 px-4 py-3 rounded-[16px] bg-[#fff2ef] ring-1 ring-[#f4cabd]">
             {{ lookUpError }}
           </div>
-          <div v-if="submitError" class="mb-5 rounded-[16px] bg-[#fff2ef] px-4 py-3 text-[13px] text-[#c24d2c] leading-6 ring-1 ring-[#f4cabd]">
+          <div v-if="submitError" class="text-[13px] text-[#c24d2c] leading-6 mb-5 px-4 py-3 rounded-[16px] bg-[#fff2ef] ring-1 ring-[#f4cabd]">
             {{ submitError }}
           </div>
 
           <!-- 步骤1：查询表单 -->
-          <div v-if="!stepAdvanced" class="rounded-[20px] bg-white px-6 py-6 shadow-[0_14px_30px_rgba(148,92,0,0.08)] ring-1 ring-[#f1e4c6]">
+          <div v-if="!stepAdvanced" class="px-6 py-6 rounded-[20px] bg-white ring-1 ring-[#f1e4c6] shadow-[0_14px_30px_rgba(148,92,0,0.08)]">
             <div class="space-y-4">
               <ResumeField v-model="companyName" label="企业名称（选填）" placeholder="请输入企业名称" />
               <div>
-                <label class="block text-[13px] text-[#8a6b34] space-y-2">
+                <label class="text-[13px] text-[#8a6b34] block space-y-2">
                   <span>统一社会信用代码</span>
                   <input
                     v-model="creditCode"
                     type="text"
                     placeholder="请输入 18 位统一社会信用代码"
                     maxlength="18"
-                    class="h-[46px] w-full border border-[#ecd8a9] rounded-[14px] bg-white px-4 text-[14px] text-[#24180c] uppercase outline-none transition focus:border-[#d79a19] focus:shadow-[0_0_0_3px_rgba(255,165,0,0.14)]"
+                    class="text-[14px] text-[#24180c] px-4 outline-none border border-[#ecd8a9] rounded-[14px] bg-white h-[46px] w-full uppercase transition focus:border-[#d79a19] focus:shadow-[0_0_0_3px_rgba(255,165,0,0.14)]"
                     :disabled="isLookingUp || isSubmitting"
                     @input="creditCode = creditCode.toUpperCase(); lookupDone = false; stepAdvanced = false; foundCompany = null"
                     @blur="handleLookup()"
@@ -281,23 +281,23 @@ await callOnce(async () => {
                 </label>
               </div>
               <div>
-                <div class="mb-2 text-[13px] text-[#8a6b34]">
+                <div class="text-[13px] text-[#8a6b34] mb-2">
                   营业执照（选填）
                 </div>
-                <div class="flex items-start gap-4">
-                  <div class="relative h-[300px] w-[200px] shrink-0 overflow-hidden rounded-[12px] bg-[#f8f3e8] ring-1 ring-[#e5d2ab]">
+                <div class="flex gap-4 items-start">
+                  <div class="rounded-[12px] bg-[#f8f3e8] shrink-0 h-[300px] w-[200px] ring-1 ring-[#e5d2ab] relative overflow-hidden">
                     <img v-if="licensePreviewUrl" :src="licensePreviewUrl" alt="营业执照" class="h-full w-full object-cover">
                     <img v-else src="/assets/images/default-company-business-license.png" alt="营业执照示例" class="h-full w-full object-cover">
                   </div>
-                  <div class="min-w-0 flex-1">
-                    <label class="h-[42px] inline-flex cursor-pointer items-center gap-2 rounded-[12px] bg-[#fff4dc] px-4 text-[13px] text-[#8b6418] ring-1 ring-[#eed39a]">
+                  <div class="flex-1 min-w-0">
+                    <label class="text-[13px] text-[#8b6418] px-4 rounded-[12px] bg-[#fff4dc] inline-flex gap-2 h-[42px] cursor-pointer ring-1 ring-[#eed39a] items-center">
                       <span>{{ isUploadingLicense ? '上传中...' : '上传营业执照' }}</span>
                       <input type="file" accept="image/*,.pdf" class="hidden" :disabled="isUploadingLicense" @change="onLicenseInput">
                     </label>
-                    <p v-if="licenseFileName" class="mt-2 truncate text-[13px] text-[#5f5549]">
+                    <p v-if="licenseFileName" class="text-[13px] text-[#5f5549] mt-2 truncate">
                       {{ licenseFileName }}
                     </p>
-                    <p class="mt-2 text-[12px] text-[#b6a27a] leading-5">
+                    <p class="text-[12px] text-[#b6a27a] leading-5 mt-2">
                       支持 JPG、PNG、PDF，大小不超过 128MB。<br>后续将支持识别营业执照自动填充企业信息。
                     </p>
                   </div>
@@ -306,7 +306,7 @@ await callOnce(async () => {
             </div>
             <button
               type="button"
-              class="mt-5 h-[50px] w-full rounded-[16px] border-none bg-[linear-gradient(135deg,#ffbe3b_0%,#ffa500_60%,#ea9400_100%)] text-[16px] text-white font-semibold shadow-[0_14px_28px_rgba(255,165,0,0.22)] disabled:cursor-not-allowed disabled:opacity-60"
+              class="text-[16px] text-white font-semibold mt-5 rounded-[16px] border-none bg-[linear-gradient(135deg,#ffbe3b_0%,#ffa500_60%,#ea9400_100%)] h-[50px] w-full shadow-[0_14px_28px_rgba(255,165,0,0.22)] disabled:opacity-60 disabled:cursor-not-allowed"
               :disabled="isLookingUp || creditCode.trim().length !== 18"
               @click="handleNextStep"
             >
@@ -316,33 +316,33 @@ await callOnce(async () => {
 
           <!-- 步骤2：结果与绑定 -->
           <template v-if="stepAdvanced">
-            <div v-if="isCompanyFound" class="rounded-[20px] bg-[linear-gradient(180deg,#eefaf0_0%,#e3f5e6_100%)] px-6 py-5 ring-1 ring-[#cfe9d6]">
-              <div class="flex items-center gap-2 text-[18px] text-[#2f8a4b] font-semibold">
+            <div v-if="isCompanyFound" class="px-6 py-5 rounded-[20px] bg-[linear-gradient(180deg,#eefaf0_0%,#e3f5e6_100%)] ring-1 ring-[#cfe9d6]">
+              <div class="text-[18px] text-[#2f8a4b] font-semibold flex gap-2 items-center">
                 <span class="text-[22px]">&#10003;</span> 企业已注册
               </div>
               <div class="mt-4 space-y-3">
-                <div class="rounded-[14px] bg-white px-4 py-3 text-[14px] ring-1 ring-[#d9ecd9]">
+                <div class="text-[14px] px-4 py-3 rounded-[14px] bg-white ring-1 ring-[#d9ecd9]">
                   <span class="text-[#a27a2b]">企业名称：</span><span class="text-[#24180c] font-medium">{{ foundCompany!.name }}</span>
                 </div>
-                <div class="rounded-[14px] bg-white px-4 py-3 text-[14px] ring-1 ring-[#d9ecd9]">
+                <div class="text-[14px] px-4 py-3 rounded-[14px] bg-white ring-1 ring-[#d9ecd9]">
                   <span class="text-[#a27a2b]">法人：</span><span class="text-[#24180c]">{{ foundCompany!.legal_person }}</span>
                 </div>
-                <div class="rounded-[14px] bg-white px-4 py-3 text-[14px] ring-1 ring-[#d9ecd9]">
+                <div class="text-[14px] px-4 py-3 rounded-[14px] bg-white ring-1 ring-[#d9ecd9]">
                   <span class="text-[#a27a2b]">地址：</span><span class="text-[#24180c]">{{ foundCompany!.address || '—' }}</span>
                 </div>
               </div>
             </div>
 
-            <div v-if="!isCompanyFound" class="mt-5 rounded-[20px] bg-[linear-gradient(180deg,#fff8ef_0%,#fff2db_100%)] px-6 py-5 ring-1 ring-[#f4cabd]">
-              <div class="flex items-center gap-2 text-[18px] text-[#c24d2c] font-semibold">
+            <div v-if="!isCompanyFound" class="mt-5 px-6 py-5 rounded-[20px] bg-[linear-gradient(180deg,#fff8ef_0%,#fff2db_100%)] ring-1 ring-[#f4cabd]">
+              <div class="text-[18px] text-[#c24d2c] font-semibold flex gap-2 items-center">
                 <span class="text-[22px]">&#10007;</span> 企业未注册
               </div>
-              <div class="mt-2 text-[14px] text-[#6f6556] leading-7">
+              <div class="text-[14px] text-[#6f6556] leading-7 mt-2">
                 该信用代码尚未在平台注册，请填写以下信息完成注册并绑定。
               </div>
             </div>
 
-            <div class="mt-5 rounded-[20px] bg-white px-6 py-5 shadow-[0_14px_30px_rgba(148,92,0,0.08)] ring-1 ring-[#f1e4c6]">
+            <div class="mt-5 px-6 py-5 rounded-[20px] bg-white ring-1 ring-[#f1e4c6] shadow-[0_14px_30px_rgba(148,92,0,0.08)]">
               <template v-if="isCompanyFound">
                 <ResumeField v-model="jobTitle" label="岗位名称" placeholder="请输入您在企业的岗位名称" />
               </template>
@@ -363,12 +363,12 @@ await callOnce(async () => {
                 </div>
               </template>
               <div class="mt-5 flex gap-3">
-                <button type="button" class="h-[50px] flex-1 border border-[#eed39a] rounded-[16px] bg-white text-[14px] text-[#8b6418] font-semibold" @click="stepAdvanced = false">
+                <button type="button" class="text-[14px] text-[#8b6418] font-semibold border border-[#eed39a] rounded-[16px] bg-white flex-1 h-[50px]" @click="stepAdvanced = false">
                   返回修改
                 </button>
                 <button
                   type="button"
-                  class="h-[50px] flex-[2] rounded-[16px] border-none bg-[linear-gradient(135deg,#ffbe3b_0%,#ffa500_60%,#ea9400_100%)] text-[16px] text-white font-semibold shadow-[0_14px_28px_rgba(255,165,0,0.22)] disabled:cursor-not-allowed disabled:opacity-60"
+                  class="text-[16px] text-white font-semibold rounded-[16px] border-none bg-[linear-gradient(135deg,#ffbe3b_0%,#ffa500_60%,#ea9400_100%)] flex-[2] h-[50px] shadow-[0_14px_28px_rgba(255,165,0,0.22)] disabled:opacity-60 disabled:cursor-not-allowed"
                   :disabled="isSubmitting || (isCompanyFound ? !jobTitle.trim() : !companyForm.name.trim() || !companyForm.legalPerson.trim() || !companyForm.contactPhone.trim() || !jobTitle.trim())"
                   @click="isCompanyFound ? handleBind() : handleRegister()"
                 >
@@ -378,7 +378,7 @@ await callOnce(async () => {
             </div>
           </template>
 
-          <NuxtLink to="/profile" class="mt-6 h-[46px] inline-flex items-center justify-center border border-[#eed39a] rounded-[14px] bg-white px-5 text-[14px] text-[#8b6418] font-semibold no-underline transition hover:bg-[#fff8ea]">
+          <NuxtLink to="/profile" class="text-[14px] text-[#8b6418] font-semibold mt-6 px-5 border border-[#eed39a] rounded-[14px] bg-white no-underline inline-flex h-[46px] transition items-center justify-center hover:bg-[#fff8ea]">
             返回个人中心
           </NuxtLink>
         </article>

@@ -1,16 +1,10 @@
 <script setup lang="ts">
 import type { AvailableActivityItem, CompanyActivityItem, CompanyActivityParams, OrganizedActivityItem } from '~/services/company'
 import {
-  confirmActivityAttendance,
-  deleteCompanyActivity,
-  endActivity,
   getAvailableActivities,
   getCompanyActivities,
   getOrganizedActivities,
-  publishActivity,
-  rejectActivityAttendance,
 } from '~/services/company'
-import { pushGlobalNotice } from '~/utils/notice'
 
 definePageMeta({
   layout: 'default',
@@ -46,18 +40,6 @@ const PER_PAGE = 15
 const joinedKeyword = ref('')
 const joinedPage = ref(1)
 const applyStatusFilter = ref<number | null>(null)
-
-const joinSourceLabels: Record<number, string> = {
-  0: '院校邀约',
-  1: '企业申请',
-  2: '企业主办',
-}
-
-const applyStatusColors: Record<number, string> = {
-  0: 'bg-[#fff4dc] text-[#8d6517] ring-1 ring-[#eed39a]',
-  1: 'bg-[#eefaf0] text-[#2f8a4b] ring-1 ring-[#cfe9d6]',
-  2: 'bg-[#f5f0eb] text-[#8a7a6a] ring-1 ring-[#e0d6cc]',
-}
 
 const typeTagStyles: Record<number, string> = {
   0: 'bg-[#e8f0fe] text-[#1a56db] ring-1 ring-[#b8cff5]',
@@ -107,32 +89,6 @@ function onSearchJoined() {
   fetchJoined()
 }
 
-function goConfigureJobs(activityId: number, activityType: number) {
-  router.push(`/employer/activities/${activityId}/jobs?type=${activityType}`)
-}
-
-async function handleConfirm(activityId: number) {
-  if (!userStore.authHeader)
-    return
-  try {
-    await confirmActivityAttendance(userStore.authHeader, activityId)
-    pushGlobalNotice('已确认参会')
-    await fetchJoined()
-  }
-  catch { pushGlobalNotice('操作失败', 'error') }
-}
-
-async function handleReject(activityId: number) {
-  if (!userStore.authHeader)
-    return
-  try {
-    await rejectActivityAttendance(userStore.authHeader, activityId)
-    pushGlobalNotice('已拒绝参会')
-    await fetchJoined()
-  }
-  catch { pushGlobalNotice('操作失败', 'error') }
-}
-
 // --- tab 1: 我主办的活动 ---
 const organizedKeyword = ref('')
 const organizedPage = ref(1)
@@ -173,73 +129,14 @@ const organizedItems = computed<OrganizedActivityItem[]>(() => {
 })
 const organizedTotal = computed(() => organizedActivitiesData.value?.meta?.total || 0)
 
-function onSearchOrganized() {
-  organizedPage.value = 1
-  fetchOrganized()
-}
-
-async function handlePublish(activityId: number) {
-  if (!userStore.authHeader)
-    return
-  try {
-    await publishActivity(userStore.authHeader, activityId)
-    pushGlobalNotice('已发布')
-    await fetchOrganized()
-  }
-  catch { pushGlobalNotice('发布失败', 'error') }
-}
-
-async function handleEnd(activityId: number) {
-  if (!userStore.authHeader)
-    return
-  try {
-    await endActivity(userStore.authHeader, activityId)
-    pushGlobalNotice('已结束')
-    await fetchOrganized()
-  }
-  catch { pushGlobalNotice('操作失败', 'error') }
-}
-
-function handleEdit(item: OrganizedActivityItem) {
-  sessionStorage.setItem('zcgz-edit-activity', JSON.stringify(item))
-  router.push(`/employer/activities/create?id=${item.id}&edit=1`)
-}
-
-async function handleDelete(activityId: number) {
-  if (!userStore.authHeader)
-    return
-  if (!window.confirm('确定删除此活动？')) // eslint-disable-line no-alert
-    return
-  try {
-    await deleteCompanyActivity(userStore.authHeader, activityId)
-    pushGlobalNotice('已删除')
-    await fetchOrganized()
-  }
-  catch { pushGlobalNotice('删除失败', 'error') }
-}
-
 const qrCodeData = ref('')
 const qrInviteCode = ref('')
 const showQr = ref(false)
-
-function showQrCode(inviteCode: string) {
-  qrInviteCode.value = inviteCode
-  const base = typeof window !== 'undefined' ? window.location.origin : ''
-  qrCodeData.value = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(`${base}/invite/${inviteCode}`)}`
-  showQr.value = true
-}
 
 // --- tab 2: 可报名的活动 ---
 const availableKeyword = ref('')
 const availablePage = ref(1)
 const availableTypeFilter = ref<number | null>(null)
-
-const availableTypeOptions = [
-  { value: null, label: '全部' },
-  { value: 0, label: '招聘会' },
-  { value: 1, label: '宣讲会' },
-  { value: 2, label: '双选会' },
-]
 
 const availableActivitiesData = ref<any>(null)
 const availableLoading = ref(false)
@@ -268,11 +165,6 @@ const availableItems = computed<AvailableActivityItem[]>(() => {
   return availableActivitiesData.value?.data || []
 })
 const availableTotal = computed(() => availableActivitiesData.value?.meta?.total || 0)
-
-function onSearchAvailable() {
-  availablePage.value = 1
-  fetchAvailable()
-}
 
 // --- tab switching ---
 watch(activeTab, (tab) => {
@@ -333,7 +225,7 @@ watch(availablePage, () => fetchAvailable())
         <div class="flex items-center justify-between" style="border-bottom: 1px solid #ECECEC; padding-bottom: 7px;">
           <div class="flex h-[32px]">
             <button
-              v-for="(opt, i) in filterOptions" :key="opt.label"
+              v-for="opt in filterOptions" :key="opt.label"
               class="text-[14px] px-3 border-none bg-transparent cursor-pointer transition"
               :class="applyStatusFilter === opt.value ? 'text-[#FFA500] font-medium' : 'text-[#222] hover:text-[#FFA500]'"
               style="position: relative;"
@@ -573,25 +465,25 @@ watch(availablePage, () => fetchAvailable())
         </div>
       </div>
     </template>
-  </div>
 
-  <!-- QR code modal -->
-  <Teleport to="body">
-    <div v-if="showQr" class="px-4 bg-[#24180c]/40 flex items-center inset-0 justify-center fixed z-50" @click.self="showQr = false">
-      <div class="p-6 text-center rounded-[24px] bg-white w-[320px] shadow-[0_24px_64px_rgba(15,23,42,0.12)]">
-        <h3 class="text-[16px] text-[#24180c] font-semibold">
-          活动邀请码
-        </h3>
-        <img :src="qrCodeData" alt="QR Code" class="mx-auto mt-4 rounded-[12px] h-[240px] w-[240px]">
-        <p class="text-[12px] text-[#8a6e45] mt-3 break-all">
-          {{ qrInviteCode }}
-        </p>
-        <button class="text-[13px] text-white mt-5 px-6 rounded-[12px] bg-slate-950 h-[40px] cursor-pointer transition hover:bg-slate-800" @click="showQr = false">
-          关闭
-        </button>
+    <!-- QR code modal -->
+    <Teleport to="body">
+      <div v-if="showQr" class="px-4 bg-[#24180c]/40 flex items-center inset-0 justify-center fixed z-50" @click.self="showQr = false">
+        <div class="p-6 text-center rounded-[24px] bg-white w-[320px] shadow-[0_24px_64px_rgba(15,23,42,0.12)]">
+          <h3 class="text-[16px] text-[#24180c] font-semibold">
+            活动邀请码
+          </h3>
+          <img :src="qrCodeData" alt="QR Code" class="mx-auto mt-4 rounded-[12px] h-[240px] w-[240px]">
+          <p class="text-[12px] text-[#8a6e45] mt-3 break-all">
+            {{ qrInviteCode }}
+          </p>
+          <button class="text-[13px] text-white mt-5 px-6 rounded-[12px] bg-slate-950 h-[40px] cursor-pointer transition hover:bg-slate-800" @click="showQr = false">
+            关闭
+          </button>
+        </div>
       </div>
-    </div>
-  </Teleport>
+    </Teleport>
+  </div>
 </template>
 
 <style scoped>

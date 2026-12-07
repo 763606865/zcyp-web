@@ -137,10 +137,31 @@ function handleEditActivity() {
   router.push(`/employer/activities/create?id=${activityId.value}&edit=1`)
 }
 
+function confirmEndActivity() {
+  return new Promise<boolean>((resolve) => {
+    let settled = false
+    const finish = (value: boolean) => {
+      if (settled)
+        return
+      settled = true
+      resolve(value)
+    }
+    dialog.warning({
+      title: '结束活动',
+      content: '确定结束此活动？',
+      positiveText: '确定',
+      negativeText: '取消',
+      onPositiveClick: () => finish(true),
+      onNegativeClick: () => finish(false),
+      onClose: () => finish(false),
+    })
+  })
+}
+
 async function handleEndActivity() {
   if (!userStore.authHeader)
     return
-  if (!window.confirm('确定结束此活动？'))
+  if (!await confirmEndActivity())
     return
   try {
     await endActivity(userStore.authHeader, activityId.value)

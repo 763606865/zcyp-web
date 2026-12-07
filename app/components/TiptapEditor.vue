@@ -43,7 +43,7 @@ async function initEditor() {
 
 watch(() => props.modelValue, (val) => {
   if (editorInstance && val !== editorInstance.getHTML())
-      editorInstance.commands.setContent(val || '', false)
+    editorInstance.commands.setContent(val || '', false)
 })
 
 onMounted(() => {
@@ -153,8 +153,8 @@ function isActive(command: string, value?: string): boolean {
 </script>
 
 <template>
-  <div class="tiptap-editor overflow-hidden border border-[#e0d6cc] rounded-xl bg-white">
-    <div class="flex flex-wrap items-center gap-0.5 border-b border-[#e0d6cc] bg-[#faf8f5] px-2 py-1.5">
+  <div class="tiptap-editor border border-[#e0d6cc] rounded-xl bg-white overflow-hidden">
+    <div class="px-2 py-1.5 border-b border-[#e0d6cc] bg-[#faf8f5] flex flex-wrap gap-0.5 items-center">
       <button type="button" class="tiptap-btn" :class="{ 'is-active': isActive('bold') }" title="加粗" @click="execCmd('bold')">
         <span class="i-carbon-text-bold text-[15px]" />
       </button>
@@ -164,7 +164,7 @@ function isActive(command: string, value?: string): boolean {
       <button type="button" class="tiptap-btn" :class="{ 'is-active': isActive('strike') }" title="删除线" @click="execCmd('strike')">
         <span class="i-carbon-text-strikethrough text-[15px]" />
       </button>
-      <span class="mx-1 h-5 w-px bg-[#e0d6cc]" />
+      <span class="mx-1 bg-[#e0d6cc] h-5 w-px" />
       <button type="button" class="tiptap-btn" :class="{ 'is-active': isActive('heading', '2') }" title="标题" @click="execCmd('heading', '2')">
         <span class="i-carbon-header text-[15px]" />
       </button>
@@ -180,18 +180,18 @@ function isActive(command: string, value?: string): boolean {
       <button type="button" class="tiptap-btn" :class="{ 'is-active': isActive('codeBlock') }" title="代码块" @click="execCmd('codeBlock')">
         <span class="i-carbon-code text-[15px]" />
       </button>
-      <span class="mx-1 h-5 w-px bg-[#e0d6cc]" />
+      <span class="mx-1 bg-[#e0d6cc] h-5 w-px" />
       <button type="button" class="tiptap-btn" title="插入链接" :class="{ 'is-active': isActive('link') }" @click="setLink">
         <span class="i-carbon-link text-[15px]" />
       </button>
       <button type="button" class="tiptap-btn" title="插入图片" @click="uploadImage">
         <span class="i-carbon-image text-[15px]" />
       </button>
-      <span class="mx-1 h-5 w-px bg-[#e0d6cc]" />
+      <span class="mx-1 bg-[#e0d6cc] h-5 w-px" />
       <button type="button" class="tiptap-btn" title="分割线" @click="execCmd('horizontalRule')">
         <span class="i-carbon-radio-button text-[15px]" />
       </button>
-      <span class="mx-1 h-5 w-px bg-[#e0d6cc]" />
+      <span class="mx-1 bg-[#e0d6cc] h-5 w-px" />
       <button type="button" class="tiptap-btn" title="撤销" @click="execCmd('undo')">
         <span class="i-carbon-undo text-[15px]" />
       </button>

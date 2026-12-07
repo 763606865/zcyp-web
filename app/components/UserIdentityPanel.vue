@@ -35,11 +35,10 @@ const avatarClass = computed(() => {
     : 'bg-slate-900 text-white'
 })
 
-const unreadCount = useUnreadCount()
 const messageRoute = computed(() => userStore.currentIdentity === 'employer' ? '/im/recruiter' : '/im/jobseeker')
 
 const isIdentityMenuOpen = ref(false)
-const { isRefreshingIdentity, switchingIdentityCode, errorMessage, switchIdentity } = useIdentitySwitching({
+const { switchingIdentityCode, errorMessage, switchIdentity } = useIdentitySwitching({
   afterSwitch: () => {
     isIdentityMenuOpen.value = false
   },

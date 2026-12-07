@@ -30,6 +30,9 @@ const route = useRoute()
 
 const top14Codes = computed(() => new Set(siteStore.cityOptions.slice(0, 14).map(c => c.code)))
 
+const activeCity = ref('全国')
+const activeCityCode = ref('')
+
 const isMoreCityActive = computed(() => {
   return !!activeCityCode.value && !top14Codes.value.has(activeCityCode.value)
 })
@@ -46,8 +49,6 @@ const cityFilterItems = computed(() => {
 const scaleFilters = [{ code: '不限', name: '不限' }, { code: '1', name: '20人以下' }, { code: '2', name: '20-99人' }, { code: '3', name: '100-499人' }, { code: '4', name: '500-999人' }, { code: '5', name: '1000-9999人' }, { code: '6', name: '10000人以上' }]
 const fundingFilters = ['不限', '未上市', '种子轮', '天使轮', 'A轮', 'B轮', 'C轮', 'D轮及以上', '以上市']
 
-const activeCity = ref('全国')
-const activeCityCode = ref('')
 const activeScale = ref('不限')
 const activeFunding = ref('不限')
 const activePage = ref(1)
@@ -236,7 +237,7 @@ function clearFilters() {
             <strong>工作地点</strong>
             <div class="company-filter-options">
               <button
-                v-for="(item, idx) in cityFilterItems"
+                v-for="item in cityFilterItems"
                 :key="item.code"
                 type="button"
                 :class="{ 'is-active': item.code === '__more__' ? isMoreCityActive : (item.code === '' ? !activeCityCode : item.code === activeCityCode), 'is-muted': item.code === '__more__' && !isMoreCityActive }"

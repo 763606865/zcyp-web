@@ -65,21 +65,21 @@ const creatorActiveLabel = computed(() => props.creator.activeLabel || '近期�
         </div>
         <slot name="main-extra" />
       </div>
-      <div class="w-full lg:w-[330px] shrink-0 flex flex-col gap-9 lg:items-end">
-        <div class="flex flex-wrap items-center justify-end gap-x-3 gap-y-2 text-[13px]">
-          <div class="flex min-w-0 items-center gap-2 text-slate-800">
-            <div class="h-6 w-6 flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#6f54ff] text-[11px] text-white font-semibold">
+      <div class="flex shrink-0 flex-col gap-9 w-full lg:w-[330px] lg:items-end">
+        <div class="text-[13px] flex flex-wrap gap-x-3 gap-y-2 items-center justify-end">
+          <div class="text-slate-800 flex gap-2 min-w-0 items-center">
+            <div class="text-[11px] text-white font-semibold rounded-full bg-[#6f54ff] flex shrink-0 h-6 w-6 items-center justify-center overflow-hidden">
               <img v-if="creator.avatar" :src="creator.avatar" :alt="creatorName" class="h-full w-full object-cover">
               <span v-else>{{ creatorInitial }}</span>
             </div>
             <span class="max-w-[82px] truncate">{{ creatorName }}</span>
-            <span class="shrink-0 text-slate-600">·</span>
+            <span class="text-slate-600 shrink-0">·</span>
             <span class="max-w-[72px] truncate">{{ creatorTitle }}</span>
           </div>
-          <span class="shrink-0 text-slate-500">{{ creatorActiveLabel }}</span>
+          <span class="text-slate-500 shrink-0">{{ creatorActiveLabel }}</span>
           <button
             type="button"
-            class="h-7 shrink-0 border-none bg-transparent px-0 text-[13px] text-[#ff9f00] inline-flex cursor-pointer items-center gap-1 hover:text-[#f08f00]"
+            class="text-[13px] text-[#ff9f00] px-0 border-none bg-transparent inline-flex shrink-0 gap-1 h-7 cursor-pointer items-center hover:text-[#f08f00]"
             @click="$emit('communicate', creator.externalUserId)"
           >
             <span class="i-carbon-chat text-[14px]" />

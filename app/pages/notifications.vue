@@ -1,14 +1,13 @@
 <script setup lang="ts">
-definePageMeta({
-  layout: 'home',
-  middleware: ['auth', 'identity-required'],
-})
-
-/* eslint-disable style/max-statements-per-line */
 import type { NotificationItem } from '~/services/notification'
 import { acceptInterview, acceptOffer, getApplicationDetail, rejectInterview, rejectOffer } from '~/services/application'
 import { getNotifications, markAllNotificationsRead, markNotificationRead } from '~/services/notification'
 import { pushGlobalNotice } from '~/utils/notice'
+
+definePageMeta({
+  layout: 'home',
+  middleware: ['auth', 'identity-required'],
+})
 
 const router = useRouter()
 const userStore = useUserStore()
@@ -202,7 +201,6 @@ function getNotificationTone(item: NotificationItem) {
 function getNotificationBody(item: NotificationItem) {
   return item.body || '暂无通知内容'
 }
-
 </script>
 
 <template>
@@ -283,105 +281,105 @@ function getNotificationBody(item: NotificationItem) {
         <span class="pager-unit">页</span>
       </div>
     </section>
-  </main>
 
-  <Teleport to="body">
-    <div v-if="showNotifyDetail && currentNotify" class="notify-modal-mask" @click.self="showNotifyDetail = false">
-      <div class="notify-modal">
-        <div class="notify-modal-head">
-          <h3>
-            {{ currentNotify.type === 2 ? 'Offer 通知' : '面试邀请' }}
-          </h3>
-          <button type="button" @click="showNotifyDetail = false">
-            <span class="i-carbon-close" />
-          </button>
-        </div>
-        <div class="notify-modal-body">
-          <p>{{ currentNotify.body }}</p>
-        </div>
+    <Teleport to="body">
+      <div v-if="showNotifyDetail && currentNotify" class="notify-modal-mask" @click.self="showNotifyDetail = false">
+        <div class="notify-modal">
+          <div class="notify-modal-head">
+            <h3>
+              {{ currentNotify.type === 2 ? 'Offer 通知' : '面试邀请' }}
+            </h3>
+            <button type="button" @click="showNotifyDetail = false">
+              <span class="i-carbon-close" />
+            </button>
+          </div>
+          <div class="notify-modal-body">
+            <p>{{ currentNotify.body }}</p>
+          </div>
 
-        <!-- 面试邀请详情 -->
-        <template v-if="currentNotify.type === 1">
-          <div v-if="(currentNotify.payload as any)?._detail?.pending_interview_invitation" class="notify-detail-panel is-interview">
-            <div class="notify-detail-lines">
-              <div class="flex items-center gap-2">
-                <span class="i-carbon-time text-[14px]" /> {{ new Date((currentNotify.payload as any)._detail.pending_interview_invitation.interview_at).toLocaleString('zh-CN') }}
-                <span v-if="(currentNotify.payload as any)._detail.pending_interview_invitation.duration_mins">（约{{ (currentNotify.payload as any)._detail.pending_interview_invitation.duration_mins }}分钟）</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="i-carbon-category text-[14px]" /> {{ (currentNotify.payload as any)._detail.pending_interview_invitation.mode_label || '待定' }}
-              </div>
-              <div v-if="(currentNotify.payload as any)._detail.pending_interview_invitation.interviewer_name" class="flex items-center gap-2">
-                <span class="i-carbon-user-avatar text-[14px]" /> 面试官：{{ (currentNotify.payload as any)._detail.pending_interview_invitation.interviewer_name }}
-              </div>
-              <div v-if="(currentNotify.payload as any)._detail.pending_interview_invitation.location" class="flex items-start gap-2">
-                <span class="i-carbon-location mt-0.5 text-[14px]" /> {{ (currentNotify.payload as any)._detail.pending_interview_invitation.location }}
-              </div>
-              <div v-if="(currentNotify.payload as any)._detail.pending_interview_invitation.meeting_url" class="flex items-center gap-2">
-                <span class="i-carbon-video text-[14px]" /> <a :href="(currentNotify.payload as any)._detail.pending_interview_invitation.meeting_url" target="_blank" class="text-blue-600 underline">线上会议链接</a>
-              </div>
-              <div v-if="(currentNotify.payload as any)._detail.pending_interview_invitation.note" class="flex items-start gap-2">
-                <span class="i-carbon-information mt-0.5 text-[14px]" /> {{ (currentNotify.payload as any)._detail.pending_interview_invitation.note }}
+          <!-- 面试邀请详情 -->
+          <template v-if="currentNotify.type === 1">
+            <div v-if="(currentNotify.payload as any)?._detail?.pending_interview_invitation" class="notify-detail-panel is-interview">
+              <div class="notify-detail-lines">
+                <div class="flex gap-2 items-center">
+                  <span class="i-carbon-time text-[14px]" /> {{ new Date((currentNotify.payload as any)._detail.pending_interview_invitation.interview_at).toLocaleString('zh-CN') }}
+                  <span v-if="(currentNotify.payload as any)._detail.pending_interview_invitation.duration_mins">（约{{ (currentNotify.payload as any)._detail.pending_interview_invitation.duration_mins }}分钟）</span>
+                </div>
+                <div class="flex gap-2 items-center">
+                  <span class="i-carbon-category text-[14px]" /> {{ (currentNotify.payload as any)._detail.pending_interview_invitation.mode_label || '待定' }}
+                </div>
+                <div v-if="(currentNotify.payload as any)._detail.pending_interview_invitation.interviewer_name" class="flex gap-2 items-center">
+                  <span class="i-carbon-user-avatar text-[14px]" /> 面试官：{{ (currentNotify.payload as any)._detail.pending_interview_invitation.interviewer_name }}
+                </div>
+                <div v-if="(currentNotify.payload as any)._detail.pending_interview_invitation.location" class="flex gap-2 items-start">
+                  <span class="i-carbon-location text-[14px] mt-0.5" /> {{ (currentNotify.payload as any)._detail.pending_interview_invitation.location }}
+                </div>
+                <div v-if="(currentNotify.payload as any)._detail.pending_interview_invitation.meeting_url" class="flex gap-2 items-center">
+                  <span class="i-carbon-video text-[14px]" /> <a :href="(currentNotify.payload as any)._detail.pending_interview_invitation.meeting_url" target="_blank" class="text-blue-600 underline">线上会议链接</a>
+                </div>
+                <div v-if="(currentNotify.payload as any)._detail.pending_interview_invitation.note" class="flex gap-2 items-start">
+                  <span class="i-carbon-information text-[14px] mt-0.5" /> {{ (currentNotify.payload as any)._detail.pending_interview_invitation.note }}
+                </div>
               </div>
             </div>
-          </div>
-          <div class="notify-action-row">
-            <button class="notify-action-button is-ghost" :disabled="isOperating" @click="handleRejectFromNotify">
-              {{ isOperating ? '处理中...' : '拒绝' }}
-            </button>
-            <button class="notify-action-button is-primary" :disabled="isOperating" @click="handleAcceptFromNotify">
-              {{ isOperating ? '处理中...' : '接受' }}
-            </button>
-          </div>
-        </template>
+            <div class="notify-action-row">
+              <button class="notify-action-button is-ghost" :disabled="isOperating" @click="handleRejectFromNotify">
+                {{ isOperating ? '处理中...' : '拒绝' }}
+              </button>
+              <button class="notify-action-button is-primary" :disabled="isOperating" @click="handleAcceptFromNotify">
+                {{ isOperating ? '处理中...' : '接受' }}
+              </button>
+            </div>
+          </template>
 
-        <!-- Offer 通知详情 -->
-        <template v-if="currentNotify.type === 2">
-          <div v-if="(currentNotify.payload as any)?._detail?.offer" class="notify-detail-panel is-offer">
-            <div class="notify-detail-lines">
-              <div class="flex items-center gap-2">
-                <span class="i-carbon-baggage-claim text-[14px]" /> {{ (currentNotify.payload as any)._detail.job?.title || '未知职位' }}
-                <span class="text-orange-600">·</span>
-                {{ (currentNotify.payload as any)._detail.company?.name || '' }}
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="i-carbon-wallet text-[14px]" /> 薪资：{{ (currentNotify.payload as any)._detail.offer.salary }}{{ (currentNotify.payload as any)._detail.offer.salary_unit_label || '元/月' }}
-              </div>
-              <div v-if="(currentNotify.payload as any)._detail.offer.has_probation" class="flex items-center gap-2">
-                <span class="i-carbon-time text-[14px]" /> 试用期：{{ (currentNotify.payload as any)._detail.offer.extra?.probation_months || '—' }} 个月（薪资 {{ (currentNotify.payload as any)._detail.offer.extra?.probation_salary || '—' }}）
-              </div>
-              <div v-if="(currentNotify.payload as any)._detail.offer.remuneration_note" class="flex items-start gap-2">
-                <span class="i-carbon-information mt-0.5 text-[14px]" /> {{ (currentNotify.payload as any)._detail.offer.remuneration_note }}
-              </div>
-              <div v-if="(currentNotify.payload as any)._detail.offer.attendance_note" class="flex items-start gap-2">
-                <span class="i-carbon-calendar mt-0.5 text-[14px]" /> {{ (currentNotify.payload as any)._detail.offer.attendance_note }}
-              </div>
-              <div v-if="(currentNotify.payload as any)._detail.offer.entry_date" class="flex items-center gap-2">
-                <span class="i-carbon-login text-[14px]" /> 入职日期：{{ new Date((currentNotify.payload as any)._detail.offer.entry_date).toLocaleDateString('zh-CN') }}
-              </div>
-              <div v-if="(currentNotify.payload as any)._detail.offer.expire_date" class="flex items-center gap-2">
-                <span class="i-carbon-warning text-[14px]" /> 过期日期：{{ new Date((currentNotify.payload as any)._detail.offer.expire_date).toLocaleDateString('zh-CN') }}
-              </div>
-              <div v-if="(currentNotify.payload as any)._detail.offer.note" class="flex items-start gap-2">
-                <span class="i-carbon-document-text mt-0.5 text-[14px]" /> {{ (currentNotify.payload as any)._detail.offer.note }}
-              </div>
-              <div v-if="(currentNotify.payload as any)._detail.offer.sent_at" class="flex items-center gap-2 text-orange-600">
-                <span class="i-carbon-send text-[14px]" /> 发送时间：{{ new Date((currentNotify.payload as any)._detail.offer.sent_at).toLocaleString('zh-CN') }}
+          <!-- Offer 通知详情 -->
+          <template v-if="currentNotify.type === 2">
+            <div v-if="(currentNotify.payload as any)?._detail?.offer" class="notify-detail-panel is-offer">
+              <div class="notify-detail-lines">
+                <div class="flex gap-2 items-center">
+                  <span class="i-carbon-baggage-claim text-[14px]" /> {{ (currentNotify.payload as any)._detail.job?.title || '未知职位' }}
+                  <span class="text-orange-600">·</span>
+                  {{ (currentNotify.payload as any)._detail.company?.name || '' }}
+                </div>
+                <div class="flex gap-2 items-center">
+                  <span class="i-carbon-wallet text-[14px]" /> 薪资：{{ (currentNotify.payload as any)._detail.offer.salary }}{{ (currentNotify.payload as any)._detail.offer.salary_unit_label || '元/月' }}
+                </div>
+                <div v-if="(currentNotify.payload as any)._detail.offer.has_probation" class="flex gap-2 items-center">
+                  <span class="i-carbon-time text-[14px]" /> 试用期：{{ (currentNotify.payload as any)._detail.offer.extra?.probation_months || '—' }} 个月（薪资 {{ (currentNotify.payload as any)._detail.offer.extra?.probation_salary || '—' }}）
+                </div>
+                <div v-if="(currentNotify.payload as any)._detail.offer.remuneration_note" class="flex gap-2 items-start">
+                  <span class="i-carbon-information text-[14px] mt-0.5" /> {{ (currentNotify.payload as any)._detail.offer.remuneration_note }}
+                </div>
+                <div v-if="(currentNotify.payload as any)._detail.offer.attendance_note" class="flex gap-2 items-start">
+                  <span class="i-carbon-calendar text-[14px] mt-0.5" /> {{ (currentNotify.payload as any)._detail.offer.attendance_note }}
+                </div>
+                <div v-if="(currentNotify.payload as any)._detail.offer.entry_date" class="flex gap-2 items-center">
+                  <span class="i-carbon-login text-[14px]" /> 入职日期：{{ new Date((currentNotify.payload as any)._detail.offer.entry_date).toLocaleDateString('zh-CN') }}
+                </div>
+                <div v-if="(currentNotify.payload as any)._detail.offer.expire_date" class="flex gap-2 items-center">
+                  <span class="i-carbon-warning text-[14px]" /> 过期日期：{{ new Date((currentNotify.payload as any)._detail.offer.expire_date).toLocaleDateString('zh-CN') }}
+                </div>
+                <div v-if="(currentNotify.payload as any)._detail.offer.note" class="flex gap-2 items-start">
+                  <span class="i-carbon-document-text text-[14px] mt-0.5" /> {{ (currentNotify.payload as any)._detail.offer.note }}
+                </div>
+                <div v-if="(currentNotify.payload as any)._detail.offer.sent_at" class="text-orange-600 flex gap-2 items-center">
+                  <span class="i-carbon-send text-[14px]" /> 发送时间：{{ new Date((currentNotify.payload as any)._detail.offer.sent_at).toLocaleString('zh-CN') }}
+                </div>
               </div>
             </div>
-          </div>
-          <div class="notify-action-row">
-            <button class="notify-action-button is-ghost" :disabled="isOperating" @click="handleRejectOfferFromNotify">
-              {{ isOperating ? '处理中...' : '拒绝 Offer' }}
-            </button>
-            <button class="notify-action-button is-primary" :disabled="isOperating" @click="handleAcceptOfferFromNotify">
-              {{ isOperating ? '处理中...' : '确认录用' }}
-            </button>
-          </div>
-        </template>
+            <div class="notify-action-row">
+              <button class="notify-action-button is-ghost" :disabled="isOperating" @click="handleRejectOfferFromNotify">
+                {{ isOperating ? '处理中...' : '拒绝 Offer' }}
+              </button>
+              <button class="notify-action-button is-primary" :disabled="isOperating" @click="handleAcceptOfferFromNotify">
+                {{ isOperating ? '处理中...' : '确认录用' }}
+              </button>
+            </div>
+          </template>
+        </div>
       </div>
-    </div>
-  </Teleport>
+    </Teleport>
+  </main>
 </template>
 
 <style scoped>
@@ -491,7 +489,9 @@ function getNotificationBody(item: NotificationItem) {
   cursor: pointer;
   grid-template-columns: 56px minmax(0, 1fr);
   gap: 14px;
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
 }
 
 .notification-card:hover {

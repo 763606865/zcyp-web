@@ -25,7 +25,7 @@ usePageSeo({
     </p>
 
     <template v-if="otherNames.length">
-      <div mt-4 text-sm>
+      <div text-sm mt-4>
         <span opacity-75>你也可以看看：</span>
         <ul>
           <li v-for="otherName in otherNames" :key="otherName">
@@ -38,7 +38,7 @@ usePageSeo({
     </template>
 
     <div>
-      <button m="3 t6" btn text-sm @click="router.back()">
+      <button m="3 t6" text-sm btn @click="router.back()">
         返回上一页
       </button>
     </div>

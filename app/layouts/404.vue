@@ -9,7 +9,7 @@ const router = useRouter()
     </div>
     <slot />
     <div>
-      <button btn text-sm m="3 t8" @click="router.back()">
+      <button text-sm btn m="3 t8" @click="router.back()">
         返回上一页
       </button>
     </div>

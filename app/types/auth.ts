@@ -46,6 +46,7 @@ export interface AuthOrganization {
   credit_code: string | null
   status: number
   type: string
+  address?: string | null
 }
 
 export type AuthCurrentIdentity = AuthIdentityValue | AuthIdentityInfo | null

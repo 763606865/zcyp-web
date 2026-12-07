@@ -72,7 +72,13 @@ export async function endActivity(authorization: string, id: number) {
   return response.data
 }
 
-export async function getCompanyApplications(authorization: string, activityId: number, params?: { apply_status?: number, join_source?: number }) {
+export async function getCompanyApplications(authorization: string, activityId: number, params?: {
+  apply_status?: number
+  join_source?: number
+  keyword?: string
+  page?: number
+  per_page?: number
+}) {
   const response = await getJson<ApiResponse<PaginatedData<CompanyApplication>>>(
     `/rc/schools/activities/${activityId}/company-applications`,
     params as Record<string, string | number | undefined>,

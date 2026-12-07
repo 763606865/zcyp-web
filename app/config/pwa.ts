@@ -37,8 +37,9 @@ export const pwa: ModuleOptions = {
   workbox: {
     globPatterns: ['**/*.{js,css,html,txt,png,ico,svg}'],
     globIgnores: ['**/assets/images/login/background.png'],
-    navigateFallbackDenylist: [/^\/api\//],
-    navigateFallback: '/',
+    // Do not answer document navigations with `/`. That cached homepage is a
+    // soft 404 for unknown URLs once the service worker controls the page.
+    navigateFallback: null,
     cleanupOutdatedCaches: true,
     runtimeCaching: [
       {
@@ -75,6 +76,5 @@ export const pwa: ModuleOptions = {
   writePlugin: true,
   devOptions: {
     enabled: process.env.NUXT_PWA_ENABLED === 'true',
-    navigateFallback: scope,
   },
 }
