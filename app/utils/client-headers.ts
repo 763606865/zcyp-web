@@ -32,24 +32,24 @@ function getCurrentCityCode(): string {
  */
 export function parseOsVersion(ua: string): string {
   // iOS: Version/x.x
-  const iosMatch = ua.match(IOS_VERSION_RE)
-  if (iosMatch && IOS_DEVICE_RE.test(ua))
-    return iosMatch[1].replace(VERSION_SEPARATOR_RE, '.')
+  const iosVersion = ua.match(IOS_VERSION_RE)?.[1]
+  if (iosVersion && IOS_DEVICE_RE.test(ua))
+    return iosVersion.replace(VERSION_SEPARATOR_RE, '.')
 
   // Android x.x.x
-  const androidMatch = ua.match(ANDROID_VERSION_RE)
-  if (androidMatch)
-    return androidMatch[1].replace(VERSION_SEPARATOR_RE, '.')
+  const androidVersion = ua.match(ANDROID_VERSION_RE)?.[1]
+  if (androidVersion)
+    return androidVersion.replace(VERSION_SEPARATOR_RE, '.')
 
   // Windows NT x.x
-  const windowsMatch = ua.match(WINDOWS_VERSION_RE)
-  if (windowsMatch)
-    return windowsMatch[1].replace(VERSION_SEPARATOR_RE, '.')
+  const windowsVersion = ua.match(WINDOWS_VERSION_RE)?.[1]
+  if (windowsVersion)
+    return windowsVersion.replace(VERSION_SEPARATOR_RE, '.')
 
   // Mac OS X x_x_x or x.x.x
-  const macMatch = ua.match(MAC_VERSION_RE)
-  if (macMatch)
-    return macMatch[1].replace(VERSION_SEPARATOR_RE, '.')
+  const macVersion = ua.match(MAC_VERSION_RE)?.[1]
+  if (macVersion)
+    return macVersion.replace(VERSION_SEPARATOR_RE, '.')
 
   return 'unknown'
 }

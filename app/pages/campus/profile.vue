@@ -284,7 +284,7 @@ async function handleEditSaveDraft() {
   editIsSaving.value = true
   try {
     // 只有 logo 被修改过才处理上传
-    let logoPath: string | undefined
+    let logoPath: string | null | undefined
     if (logoChanged.value) {
       if (pendingLogoFile.value) {
         try {
@@ -334,7 +334,7 @@ async function handleEditSubmit() {
   editIsSaving.value = true
   try {
     // 只有 logo 被修改过才处理上传
-    let logoPath: string | undefined
+    let logoPath: string | null | undefined
     if (logoChanged.value) {
       if (pendingLogoFile.value) {
         try {

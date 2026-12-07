@@ -42,7 +42,6 @@ const mockProfile: CompanyProfile = {
   has_overtime_subsidy: true,
   profile_status: 1,
   profile_status_label: '已审核',
-  is_certified: true,
 }
 
 const mockAlbums: CompanyAlbumItem[] = [

@@ -168,7 +168,7 @@ function getTypeTagClass(type: number | undefined): string {
   return 'bg-slate-100 text-slate-500'
 }
 
-function getApplyStatusTagClass(status: number | undefined): string {
+function getApplyStatusTagClass(status: number | null | undefined): string {
   if (status === 0)
     return 'bg-[#3292FF] text-white'
   if (status === 1)
