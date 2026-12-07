@@ -8,6 +8,7 @@ import { getResumeList } from '~/services/resume'
 import { favoriteTalentJob, getTalentJobDetail, searchTalentJobs, unfavoriteTalentJob } from '~/services/talent-jobs'
 import { useMetaStore } from '~/stores/meta'
 import { pushGlobalNotice } from '~/utils/notice'
+import { joinSeoText } from '~/utils/page-seo'
 
 definePageMeta({
   layout: 'home',
@@ -46,6 +47,7 @@ const reportReasonOptions = [
 ]
 
 const salaryUnitMap: Record<number, string> = { 1: '元/月', 2: '元/日', 3: '元/时' }
+const SALARY_DECIMAL_RE = /\.00/g
 
 async function loadDetail() {
   errorMessage.value = ''
@@ -356,6 +358,34 @@ async function handleQuickCommunicate() {
 
   await startSingleConversation(getCreatorExternalUserId(job.value), buildJobConversationMetadata(job.value))
 }
+
+useRecordPageSeo(
+  () => `job-share-${jobId.value}`,
+  () => getTalentJobDetail(jobId.value),
+  (record) => {
+    const current = record || job.value
+    if (!current?.title) {
+      return {
+        title: '职位详情',
+        description: '查看岗位职责、任职要求、工作地点和公司信息，确认后投递简历。',
+      }
+    }
+
+    const company = current.company?.name
+    return {
+      title: company ? `${current.title} - ${company}` : current.title,
+      description: joinSeoText([
+        company,
+        current.workplace,
+        getSalaryLabel(current).replace(SALARY_DECIMAL_RE, ''),
+        formatExperience(current),
+        current.education_level_label,
+        current.description,
+      ]) || '查看岗位职责、任职要求和公司信息。',
+      image: resolveAssetUrl(current.company?.profile?.display_logo || current.company?.profile?.logo || ''),
+    }
+  },
+)
 </script>
 
 <template>

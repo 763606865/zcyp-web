@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { getCmsArticleDetail, getCmsHomeBanners } from '~/services/cms'
 import { resolveAssetUrl } from '~/services/http'
+import { firstHtmlImage, toPlainSeoText } from '~/utils/page-seo'
 
 definePageMeta({
   layout: 'home',
@@ -45,6 +46,24 @@ const { data: article, pending } = await useAsyncData(
 )
 
 const coverUrl = computed(() => resolveAssetUrl(article.value?.display_cover || article.value?.cover || ''))
+
+useRecordPageSeo(
+  () => `school-article-share-${String(route.params.id || '')}`,
+  async () => {
+    const id = Array.isArray(route.params.id) ? route.params.id[0] : route.params.id
+    if (!id)
+      return null
+    return await getCmsArticleDetail(id)
+  },
+  (record) => {
+    const current = record || article.value
+    return {
+      title: current?.title || '校园资讯',
+      description: toPlainSeoText(current?.seo_description || current?.summary || current?.content) || '阅读校园招聘和就业相关文章。',
+      image: resolveAssetUrl(current?.display_cover || current?.cover || firstHtmlImage(current?.content)),
+    }
+  },
+)
 const sourceLabel = computed(() => article.value?.source_name || article.value?.school_name || article.value?.author || '中测校园')
 const heroBannerSlides = computed<HeroBannerSlide[]>(() => (heroBanners.value || [])
   .filter(item => item.image)

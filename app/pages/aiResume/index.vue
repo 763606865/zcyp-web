@@ -12,12 +12,6 @@ const consultLink = `${LANDING_HUB_BASE}/contact?product=18&source=zcyp`
 const IMG
   = 'https://newpr-develop.oss-cn-hangzhou.aliyuncs.com/zcyp-classroom/hubImages/airesume'
 
-useSeoMeta({
-  title: 'AI简历优化｜中测高科',
-  description:
-    '中测高科AI简历优化服务，覆盖简历规划、AI语音生成简历、简历编辑、简历诊断、简历优化与AI简历翻译的全周期AI简历服务，把你的经历、能力与成果讲清楚，让好工作离你更近。',
-})
-
 // ===== 数据区 =====
 const stats = [
   { value: 174000, text: '174,000', suffix: '+', label: '会员使用AI简历服务' },

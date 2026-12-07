@@ -123,7 +123,7 @@ async function confirmIdentity() {
         <div class="text-[#7a5a18] flex flex-wrap gap-4 items-center justify-between">
           <NuxtLink to="/" class="text-inherit no-underline">
             <div class="text-[24px] text-[#1f1a14] tracking-[0.06em] font-semibold">
-              中测国招
+              中测易聘
             </div>
             <div class="text-[12px] text-[#a27a2b] tracking-[0.24em] mt-1 uppercase">
               Identity Access

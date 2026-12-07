@@ -5,8 +5,9 @@ const route = useRoute()
 const currentName = computed(() => String(route.params.name || '朋友'))
 const otherNames = ['Alice', 'Bob', 'Carol'].filter(name => name !== currentName.value)
 
-useHead({
+usePageSeo({
   title: () => `你好，${currentName.value}`,
+  description: '这是一个动态路由示例页面。',
 })
 </script>
 

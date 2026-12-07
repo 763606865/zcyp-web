@@ -1,6 +1,6 @@
 import nodeProcess from 'node:process'
 
-const DEFAULT_SITE_NAME = '中测易招'
+const DEFAULT_SITE_NAME = '中测易聘'
 
 const DEFAULT_API_BASE_URL_BY_MODE: Record<string, string> = {
   devlocal: 'http://local.newpr-api.com',
