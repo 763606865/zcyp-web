@@ -516,7 +516,7 @@ async function handleStartConversation() {
             <button
               v-if="app.candidate_external_user_id"
               type="button"
-              class="text-[13px] text-white mt-4 px-4 py-2.5 w-full border-none rounded-[12px] bg-[#FFA500] cursor-pointer transition hover:bg-[#e69500] disabled:opacity-60 disabled:cursor-not-allowed"
+              class="text-[13px] text-white mt-4 px-4 py-2.5 rounded-[12px] border-none bg-[#FFA500] w-full cursor-pointer transition hover:bg-[#e69500] disabled:opacity-60 disabled:cursor-not-allowed"
               :disabled="isStartingConversation"
               @click="handleStartConversation"
             >

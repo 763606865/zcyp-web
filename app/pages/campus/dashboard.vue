@@ -18,8 +18,6 @@ const schoolName = computed(() => {
   return ''
 })
 
-const serviceDays = 123
-
 // 四个数据卡片
 const statsLoading = ref(false)
 const statsData = ref({

@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import type { Booth } from '~/features/campus/booth/types'
 import { getBoothDetail, updateBooth } from '~/features/campus/booth/services'
 import { ApiRequestError } from '~/services/http'
 import { pushGlobalNotice } from '~/utils/notice'

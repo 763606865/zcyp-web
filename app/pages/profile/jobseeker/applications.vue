@@ -293,11 +293,11 @@ async function handleRejectInterview(appId: number) {
           :href="rightSideAd?.link_url ? resolvePortalLinkUrl(rightSideAd.link_url) : undefined"
           target="_blank"
           rel="noopener noreferrer"
-          class="block overflow-hidden rounded-[6px] bg-white text-inherit no-underline ring-1 ring-slate-100"
+          class="text-inherit rounded-[6px] bg-white no-underline block ring-1 ring-slate-100 overflow-hidden"
         >
-          <img v-if="rightSideAdImage" :src="rightSideAdImage" :alt="rightSideAd?.title || '广告'" class="block w-full object-cover">
+          <img v-if="rightSideAdImage" :src="rightSideAdImage" :alt="rightSideAd?.title || '广告'" class="w-full block object-cover">
           <div v-else class="p-6 rounded-[6px] bg-[linear-gradient(135deg,#fff7e6,#fff1d1)]">
-            <div class="text-[12px] text-[#ff9f00] font-semibold tracking-[0.18em] uppercase">
+            <div class="text-[12px] text-[#ff9f00] tracking-[0.18em] font-semibold uppercase">
               广告位
             </div>
             <div class="text-[20px] text-slate-900 font-semibold mt-3">

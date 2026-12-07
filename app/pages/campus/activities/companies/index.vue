@@ -402,7 +402,7 @@ async function loadActivityDetail() {
 
             <!-- Company Info -->
             <div class="mb-[17px] flex gap-[9px] items-center">
-              <img v-if="app.company?.profile?.display_logo || app.company?.logo" :src="app.company.profile?.display_logo || app.company.logo" :alt="app.company?.name" class="rounded-[4px] shrink-0 h-[56px] w-[56px] object-cover">
+              <img v-if="app.company?.profile?.display_logo || app.company?.logo" :src="app.company.profile?.display_logo || app.company.logo || undefined" :alt="app.company?.name" class="rounded-[4px] shrink-0 h-[56px] w-[56px] object-cover">
               <div v-else class="text-[14px] text-[#8a6b34] font-bold rounded-[4px] bg-[#fef7e8] flex shrink-0 h-[56px] w-[56px] items-center justify-center">
                 {{ app.company?.name?.charAt(0) || '企' }}
               </div>

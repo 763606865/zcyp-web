@@ -654,11 +654,11 @@ async function toggleFavorite() {
             <div class="text-[14px] flex gap-[113px] items-center">
               <div>
                 <span class="text-[#999]">语种：</span>
-                <span class="text-[#222]">{{ languages[0].language }}</span>
+                <span class="text-[#222]">{{ languages[0]?.language }}</span>
               </div>
               <div>
                 <span class="text-[#999]">等级：</span>
-                <span class="text-[#222]">{{ languages[0].level }}</span>
+                <span class="text-[#222]">{{ languages[0]?.level }}</span>
               </div>
             </div>
           </div>
@@ -671,7 +671,7 @@ async function toggleFavorite() {
             </div>
             <div class="text-[14px]">
               <span class="text-[#999]">证书名称：</span>
-              <span class="text-[#222]">{{ certificates[0].name }}</span>
+              <span class="text-[#222]">{{ certificates[0]?.name }}</span>
             </div>
           </div>
 

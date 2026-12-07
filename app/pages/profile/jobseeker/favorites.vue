@@ -180,41 +180,41 @@ function getFavoriteCompanyTags(company: FavoriteCompanyItem) {
 <template>
   <ProfileJobseekerShell>
     <section>
-      <div class="rounded-[4px] bg-white px-8">
+      <div class="px-8 rounded-[4px] bg-white">
         <button
           type="button"
-          class="relative h-[54px] border-none bg-transparent px-6 text-[15px]"
+          class="text-[15px] px-6 border-none bg-transparent h-[54px] relative"
           :class="activeTab === 'companies' ? 'text-[#ff9f00]' : 'text-slate-800'"
           @click="activeTab = 'companies'"
         >
           收藏公司
-          <span v-if="activeTab === 'companies'" class="absolute bottom-0 left-6 right-6 h-[2px] bg-[#ff9f00]" />
+          <span v-if="activeTab === 'companies'" class="bg-[#ff9f00] h-[2px] bottom-0 left-6 right-6 absolute" />
         </button>
         <button
           type="button"
-          class="relative h-[54px] border-none bg-transparent px-6 text-[15px]"
+          class="text-[15px] px-6 border-none bg-transparent h-[54px] relative"
           :class="activeTab === 'jobs' ? 'text-[#ff9f00]' : 'text-slate-800'"
           @click="activeTab = 'jobs'"
         >
           收藏职位
-          <span v-if="activeTab === 'jobs'" class="absolute bottom-0 left-6 right-6 h-[2px] bg-[#ff9f00]" />
+          <span v-if="activeTab === 'jobs'" class="bg-[#ff9f00] h-[2px] bottom-0 left-6 right-6 absolute" />
         </button>
       </div>
 
       <div v-if="isLoading" class="mt-5 space-y-4">
-        <div v-for="item in 3" :key="item" class="h-[132px] animate-pulse rounded-[6px] bg-white" />
+        <div v-for="item in 3" :key="item" class="rounded-[6px] bg-white h-[132px] animate-pulse" />
       </div>
 
       <template v-else-if="activeTab === 'companies'">
-        <div v-if="favoriteCompanies.length === 0" class="mt-5 rounded-[6px] bg-white py-16 text-center text-[14px] text-slate-500">
+        <div v-if="favoriteCompanies.length === 0" class="text-[14px] text-slate-500 mt-5 py-16 text-center rounded-[6px] bg-white">
           暂无收藏公司
         </div>
         <div v-else class="mt-5 space-y-4">
-          <article v-for="company in favoriteCompanies" :key="company.id" class="rounded-[6px] bg-white px-8 py-6">
-            <div class="flex items-start justify-between gap-6">
-              <NuxtLink :to="`/company/${company.id}`" class="min-w-0 flex-1 no-underline">
-                <div class="flex items-start gap-5">
-                  <div class="h-10 w-10 flex shrink-0 items-center justify-center overflow-hidden rounded bg-slate-100 text-[11px] text-blue-600 font-bold">
+          <article v-for="company in favoriteCompanies" :key="company.id" class="px-8 py-6 rounded-[6px] bg-white">
+            <div class="flex gap-6 items-start justify-between">
+              <NuxtLink :to="`/company/${company.id}`" class="no-underline flex-1 min-w-0">
+                <div class="flex gap-5 items-start">
+                  <div class="text-[11px] text-blue-600 font-bold rounded bg-slate-100 flex shrink-0 h-10 w-10 items-center justify-center overflow-hidden">
                     <img v-if="getFavoriteCompanyLogo(company)" :src="getFavoriteCompanyLogo(company)" :alt="getFavoriteCompanyName(company)" class="h-full w-full object-contain">
                     <span v-else>{{ getFavoriteCompanyInitial(company) }}</span>
                   </div>
@@ -222,28 +222,28 @@ function getFavoriteCompanyTags(company: FavoriteCompanyItem) {
                     <h2 class="text-[18px] text-slate-900 font-semibold">
                       {{ getFavoriteCompanyName(company) }}
                     </h2>
-                    <div class="mt-3 text-[14px] text-slate-500">
+                    <div class="text-[14px] text-slate-500 mt-3">
                       {{ getFavoriteCompanyMeta(company) }}
                     </div>
                     <div v-if="getFavoriteCompanyTags(company).length" class="mt-4 flex flex-wrap gap-2">
-                      <span v-for="tag in getFavoriteCompanyTags(company)" :key="tag" class="rounded bg-slate-100 px-3 py-1 text-[13px] text-slate-500">{{ tag }}</span>
+                      <span v-for="tag in getFavoriteCompanyTags(company)" :key="tag" class="text-[13px] text-slate-500 px-3 py-1 rounded bg-slate-100">{{ tag }}</span>
                     </div>
                   </div>
                 </div>
               </NuxtLink>
-              <div class="shrink-0 rounded-full bg-slate-50 px-4 py-1 text-[13px] text-slate-600">
+              <div class="text-[13px] text-slate-600 px-4 py-1 rounded-full bg-slate-50 shrink-0">
                 <span class="i-carbon-star-filled text-[#ff9f00]" /> 已收藏
               </div>
             </div>
           </article>
         </div>
-        <div class="my-8 text-center text-[13px] text-slate-400">
+        <div class="text-[13px] text-slate-400 my-8 text-center">
           收藏的公司将保留三个月，最多收藏100个公司
         </div>
       </template>
 
       <template v-else>
-        <div v-if="favoriteJobs.length === 0" class="mt-5 rounded-[6px] bg-white py-16 text-center text-[14px] text-slate-500">
+        <div v-if="favoriteJobs.length === 0" class="text-[14px] text-slate-500 mt-5 py-16 text-center rounded-[6px] bg-white">
           暂无收藏职位
         </div>
         <div v-else class="mt-5 space-y-4">
@@ -263,7 +263,7 @@ function getFavoriteCompanyTags(company: FavoriteCompanyItem) {
             @communicate="externalUserId => handleQuickCommunicate(job, externalUserId)"
           />
         </div>
-        <div class="my-8 text-center text-[13px] text-slate-400">
+        <div class="text-[13px] text-slate-400 my-8 text-center">
           收藏的职位将保留三个月，最多收藏100个职位
         </div>
       </template>

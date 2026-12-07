@@ -504,6 +504,7 @@ export interface OrganizedActivityItem {
   invite_code: string
   activity_mode: number | null
   activity_mode_label: string | null
+  company_applications_count?: number
 }
 
 export interface OrganizedActivityParams {
