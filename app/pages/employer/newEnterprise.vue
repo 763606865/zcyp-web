@@ -3,7 +3,7 @@ import type { RcAreaNode } from '~/types/meta'
 import { NCascader } from 'naive-ui'
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { getAuthMe, refreshToken } from '~/services/auth'
+import { refreshToken } from '~/services/auth'
 import { bindCompany, lookupCompany, recognizeBusinessLicense, registerAndBindCompany } from '~/services/company'
 import { ApiRequestError } from '~/services/http'
 import { upload } from '~/services/upload'
@@ -127,9 +127,9 @@ function handleLicenseRemove() {
   }
 }
 
-function normalizeCreditCode(value: string) {
-  creditCode.value = value.replace(/\s/g, '').toUpperCase().slice(0, 18)
-}
+const legalName = ref('')
+const contactPhone = ref('')
+const detailAddress = ref('')
 
 function applyOcrResult(result: Awaited<ReturnType<typeof recognizeBusinessLicense>>) {
   const ocrCompanyName = (result.company_name || result.name || '').trim()
@@ -160,12 +160,9 @@ interface QueryResult {
 const queryResult = ref<QueryResult | null>(null)
 
 // 步骤2表单（企业未注册）
-const legalName = ref('')
-const contactPhone = ref('')
 const provinceCode = ref('')
 const cityCode = ref('')
 const districtCode = ref('')
-const detailAddress = ref('')
 const positionName = ref('')
 
 // 步骤2表单（企业已注册）
@@ -283,14 +280,6 @@ async function handleQuery() {
   finally {
     isQuerying.value = false
   }
-}
-
-async function refreshUserAndRedirect() {
-  if (!userStore.authHeader)
-    return
-  const meData = await getAuthMe(userStore.authHeader)
-  userStore.setAuthUser(meData.user)
-  await router.replace('/employer/dashboard')
 }
 
 async function switchToNewCompanyAndRedirect(identityId: number) {

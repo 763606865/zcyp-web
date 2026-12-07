@@ -2,7 +2,7 @@
 </script>
 
 <template>
-  <nav flex="~ gap-4" mt-6 justify-center text-xl>
+  <nav flex="~ gap-4" text-xl mt-6 justify-center>
     <NuxtLink icon-btn to="/" title="首页">
       <div i-carbon-campsite />
     </NuxtLink>

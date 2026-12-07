@@ -1,20 +1,14 @@
 <script setup lang="ts">
 import type { SchoolActivity } from '~/features/campus/activities/types'
-import type { Booth } from '~/features/campus/booth/types'
 import type { SchoolParticipatedActivityItem } from '~/services/company'
-import { NDatePicker, NInfiniteScroll, NSelect, NSwitch } from 'naive-ui'
+import { NInfiniteScroll, NSwitch } from 'naive-ui'
 import {
-  createActivity,
-  deleteActivity,
   endActivity,
   getActivityList,
   publishActivity,
-  updateActivity,
 } from '~/features/campus/activities/services'
-import { getBoothList } from '~/features/campus/booth/services'
 import { getSchoolParticipatedActivities } from '~/services/company'
 import { ApiRequestError } from '~/services/http'
-import { upload } from '~/services/upload'
 import { pushGlobalNotice } from '~/utils/notice'
 
 definePageMeta({
@@ -22,11 +16,8 @@ definePageMeta({
   middleware: ['auth', 'identity-required'],
 })
 
-const metaStore = useMetaStore()
-const siteStore = useSiteStore()
 const userStore = useUserStore()
 const router = useRouter()
-const currentRoute = useRoute()
 
 const activeTab = ref<'organized' | 'participated'>('organized')
 const activities = ref<SchoolActivity[]>([])
@@ -41,53 +32,6 @@ const keyword = ref('')
 const typeFilter = ref<number | null>(null)
 const statusFilter = ref<number | null>(null)
 const applyStatusFilter = ref<number | null>(null)
-
-const modalVisible = ref(false)
-const editing = ref(false)
-const editingId = ref<number | null>(null)
-const saving = ref(false)
-const form = ref<{
-  type: number
-  title: string
-  description: string | null
-  register_start_date: number | null
-  register_end_date: number | null
-  start_time: number | null
-  end_time: number | null
-  booth_id: number | null
-  cover_image: string | null
-  display_cover_image: string | null
-  link: string | null
-  contact_name: string | null
-  contact_phone: string | null
-  province_code: string | null
-  city_code: string | null
-  district_code: string | null
-  address: string | null
-  files: string[]
-}>({
-  type: 2,
-  title: '',
-  description: null,
-  register_start_date: null,
-  register_end_date: null,
-  start_time: null,
-  end_time: null,
-  booth_id: null,
-  cover_image: null,
-  display_cover_image: null,
-  link: null,
-  contact_name: null,
-  contact_phone: null,
-  province_code: null,
-  city_code: null,
-  district_code: null,
-  address: null,
-  files: [],
-})
-
-const uploadingCover = ref(false)
-const uploadingFiles = ref(false)
 
 const typeOptions = [
   { value: null, label: '全部' },
@@ -115,63 +59,6 @@ const applyStatusFilterOptions = [
   { value: 1, label: '已通过' },
   { value: 2, label: '已拒绝' },
 ]
-
-const areaNodes = computed(() => siteStore.areas.length ? siteStore.areas : metaStore.areas)
-
-const provinceOptions = computed(() =>
-  areaNodes.value.filter(a => Number(a.level) === 1).map(a => ({ label: a.name, value: a.code })),
-)
-
-const cityOptions = computed(() => {
-  if (!form.value.province_code)
-    return []
-  const province = areaNodes.value.find(a => a.code === form.value.province_code)
-  return (province?.children || []).map(c => ({ label: c.name, value: c.code }))
-})
-
-const districtOptions = computed(() => {
-  if (!form.value.city_code)
-    return []
-  for (const province of areaNodes.value) {
-    const city = province.children?.find(c => c.code === form.value.city_code)
-    if (city?.children)
-      return city.children.map(d => ({ label: d.name, value: d.code }))
-  }
-  return []
-})
-
-function onProvinceChange() {
-  form.value.city_code = null
-  form.value.district_code = null
-}
-
-function onCityChange() {
-  form.value.district_code = null
-}
-
-const booths = ref<Booth[]>([])
-const boothOptions = computed(() =>
-  booths.value.filter(b => b.status === 1).map(b => ({ label: b.name, value: b.id })),
-)
-
-function onBoothChange(boothId: number | null) {
-  form.value.booth_id = boothId
-  const booth = booths.value.find(b => b.id === boothId)
-  if (booth) {
-    form.value.province_code = booth.province_code
-    form.value.city_code = booth.city_code
-    form.value.district_code = booth.district_code
-    form.value.address = booth.address
-  }
-}
-
-function tsToStr(ts: number | null): string | null {
-  if (ts === null || ts === undefined)
-    return null
-  const d = new Date(ts)
-  const pad = (n: number) => String(n).padStart(2, '0')
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:00`
-}
 
 function formatDate(d: string | null) {
   if (!d)
@@ -241,47 +128,6 @@ function openEdit(id: number) {
   router.push(`/campus/activities/edit/${id}`)
 }
 
-async function saveActivity() {
-  if (!userStore.authHeader || saving.value)
-    return
-  saving.value = true
-  try {
-    const payload: Record<string, any> = {
-      type: form.value.type,
-      title: form.value.title,
-      description: form.value.description || null,
-      register_start_date: tsToStr(form.value.register_start_date),
-      register_end_date: tsToStr(form.value.register_end_date),
-      start_time: tsToStr(form.value.start_time),
-      end_time: tsToStr(form.value.end_time),
-      booth_id: form.value.booth_id,
-      cover_image: form.value.cover_image,
-      link: form.value.link || null,
-      contact_name: form.value.contact_name || null,
-      contact_phone: form.value.contact_phone || null,
-      province_code: form.value.province_code,
-      city_code: form.value.city_code,
-      district_code: form.value.district_code,
-      address: form.value.address || null,
-      files: form.value.files.length > 0 ? form.value.files : undefined,
-    }
-    if (editing.value) {
-      await updateActivity(userStore.authHeader, editingId.value!, payload as any)
-      pushGlobalNotice('活动已更新')
-    }
-    else {
-      await createActivity(userStore.authHeader, payload as any)
-      pushGlobalNotice('活动已创建')
-    }
-    modalVisible.value = false
-    await loadActivities()
-  }
-  catch (e) {
-    pushGlobalNotice(e instanceof ApiRequestError ? e.message : '保存失败', 'error')
-  }
-  finally { saving.value = false }
-}
-
 async function handlePublish(id: number) {
   if (!userStore.authHeader)
     return
@@ -312,15 +158,6 @@ function goCompanies(activityId: number) {
   router.push(`/campus/activities/companies?activityId=${activityId}`)
 }
 
-function getParticipatedStatusClass(item: SchoolParticipatedActivityItem) {
-  const status = item.school_application?.apply_status
-  if (status === 1)
-    return 'bg-emerald-50 text-emerald-700'
-  if (status === 2)
-    return 'bg-red-50 text-red-600'
-  return 'bg-amber-50 text-amber-700'
-}
-
 function getTypeTagClass(type: number | undefined): string {
   if (type === 0)
     return 'bg-[#EBF4FF] text-[#3292FF]'
@@ -341,56 +178,6 @@ function getApplyStatusTagClass(status: number | undefined): string {
   return 'bg-[#3292FF] text-white'
 }
 
-async function uploadCover() {
-  const input = document.createElement('input')
-  input.type = 'file'
-  input.accept = 'image/*'
-  input.onchange = async () => {
-    const file = input.files?.[0]
-    if (!file || !userStore.authHeader)
-      return
-    uploadingCover.value = true
-    try {
-      const res = await upload(file, 'file', userStore.authHeader)
-      form.value.cover_image = res.path
-      form.value.display_cover_image = res.url
-    }
-    catch (e) {
-      pushGlobalNotice(e instanceof ApiRequestError ? e.message : '封面上传失败', 'error')
-    }
-    finally { uploadingCover.value = false }
-  }
-  input.click()
-}
-
-async function uploadAttachments() {
-  const input = document.createElement('input')
-  input.type = 'file'
-  input.multiple = true
-  input.onchange = async () => {
-    const files = Array.from(input.files || [])
-    if (!files.length || !userStore.authHeader)
-      return
-    uploadingFiles.value = true
-    try {
-      for (const file of files) {
-        const res = await upload(file, 'file', userStore.authHeader)
-        form.value.files.push(res.path)
-      }
-      pushGlobalNotice(`${files.length} 个附件已上传`)
-    }
-    catch (e) {
-      pushGlobalNotice(e instanceof ApiRequestError ? e.message : '附件上传失败', 'error')
-    }
-    finally { uploadingFiles.value = false }
-  }
-  input.click()
-}
-
-function removeFile(index: number) {
-  form.value.files.splice(index, 1)
-}
-
 async function loadMoreActivities() {
   if (loadingMore.value || noMore.value)
     return
@@ -403,18 +190,6 @@ async function loadMoreActivities() {
   }
 }
 
-async function loadBooths() {
-  if (!userStore.authHeader)
-    return
-  try {
-    const result = await getBoothList(userStore.authHeader, { status: 1, per_page: 999 })
-    booths.value = result.data
-  }
-  catch {
-    booths.value = []
-  }
-}
-
 watch([keyword, typeFilter, statusFilter, applyStatusFilter], () => {
   if (activeTab.value === 'organized')
     loadActivities()
@@ -422,9 +197,6 @@ watch([keyword, typeFilter, statusFilter, applyStatusFilter], () => {
 })
 
 onMounted(() => {
-  if (siteStore.areas.length === 0)
-    siteStore.loadAreas()
-  loadBooths()
   loadActivities()
 })
 </script>

@@ -143,43 +143,6 @@ watch(talentJobsData, (value) => {
     currentPage.value = value.current_page
 })
 
-function createFakeJob(id: number, title: string, companyName: string, salaryMinValue: string, salaryMaxValue: string): TalentJobItem {
-  return {
-    id,
-    company_id: id,
-    title,
-    description: null,
-    requirement: null,
-    benefit: null,
-    employment_type: 1,
-    employment_type_label: '全职',
-    city_code: '360100',
-    workplace: '南昌红谷滩区绿地中心崛-A座13',
-    salary_min: salaryMinValue,
-    salary_max: salaryMaxValue,
-    salary_unit: 1,
-    salary_unit_label: '月',
-    experience_min: 2,
-    experience_max: 5,
-    education_level: 3,
-    education_level_label: '本科',
-    status: 1,
-    status_label: null,
-    published_at: '2026-06-01',
-    keywords: ['五险一金', '补充公积金'],
-    company: { id, name: companyName },
-    creator: {
-      id,
-      mask_name: id % 2 ? '李思思' : '王女士',
-      display_avatar: null,
-      last_login_at: new Date().toISOString(),
-      job_title: id % 2 ? '总经理' : '人事专员',
-    },
-    position: null,
-    is_applied: false,
-  }
-}
-
 function buildJobsQuery(page: number): TalentJobQuery {
   return {
     keyword: keyword.value || undefined,

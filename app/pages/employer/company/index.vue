@@ -205,10 +205,6 @@ const groupedAlbums = computed(() => {
 // ── 数据加载 ──
 const provinceCode = ref('')
 const cityCode = ref('')
-const cityOptions = computed(() => metaStore.getCitiesByProvinceCode(provinceCode.value))
-watch(cityCode, (code) => {
-  // 仅用于展示
-})
 
 const form = reactive({
   shortName: '',
@@ -315,7 +311,7 @@ await callOnce(async () => {
     await metaStore.ensureAllLoaded(userStore.authHeader)
 })
 
-const { data: companyProfileData, pending: isLoading } = await useAsyncData(
+const { data: companyProfileData } = await useAsyncData(
   'employer-company-profile',
   loadProfile,
   {

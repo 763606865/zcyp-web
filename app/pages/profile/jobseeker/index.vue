@@ -478,12 +478,6 @@ function setAvailableDate(value: number | null) {
   intentionForm.value.availableDate = formatDateTimestamp(value)
 }
 
-function setWorkDateRange(value: DatePickerUpdateValue) {
-  const range = normalizeDateRangeUpdate(value)
-  workForm.value.startDate = formatDateTimestamp(range?.[0] ?? null)
-  workForm.value.endDate = formatDateTimestamp(range?.[1] ?? null)
-}
-
 function setWorkStartDate(value: number | null) {
   workForm.value.startDate = formatDateTimestamp(value)
   workForm.value.endDate = ''
@@ -500,12 +494,6 @@ function setEducationStartDate(value: number | null) {
 
 function setEducationEndDate(value: number | null) {
   educationForm.value.endDate = formatDateTimestamp(value)
-}
-
-function setEducationDateRange(value: DatePickerUpdateValue) {
-  const range = normalizeDateRangeUpdate(value)
-  educationForm.value.startDate = formatDateTimestamp(range?.[0] ?? null)
-  educationForm.value.endDate = formatDateTimestamp(range?.[1] ?? null)
 }
 
 function setProjectDateRange(value: DatePickerUpdateValue) {

@@ -15,11 +15,11 @@ withDefaults(defineProps<{
 </script>
 
 <template>
-  <div v-if="visible" class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 rounded-[20px] bg-white/70 backdrop-blur-sm">
+  <div v-if="visible" class="rounded-[20px] bg-white/70 flex flex-col gap-3 items-center inset-0 justify-center absolute z-10 backdrop-blur-sm">
     <span class="i-carbon-building text-5xl text-slate-300" />
     <span class="text-[16px] text-slate-600 font-medium">{{ title }}</span>
     <span class="text-[13px] text-slate-500">{{ description }}</span>
-    <NuxtLink :to="linkTo" class="mt-2 rounded-full bg-slate-950 px-6 py-2 text-[13px] text-white no-underline transition hover:bg-slate-800">
+    <NuxtLink :to="linkTo" class="text-[13px] text-white mt-2 px-6 py-2 rounded-full bg-slate-950 no-underline transition hover:bg-slate-800">
       {{ linkText }}
     </NuxtLink>
   </div>

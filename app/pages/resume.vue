@@ -1226,27 +1226,27 @@ await useAsyncData(
 <template>
   <!-- eslint-disable vue/no-multiple-template-root -->
   <div class="portal-page pb-12">
-    <section class="mx-auto mt-6 max-w-[1320px] px-4 lg:px-6">
+    <section class="mx-auto mt-6 px-4 max-w-[1320px] lg:px-6">
       <div
-        class="rounded-[28px] bg-[linear-gradient(135deg,#fffaf0_0%,#fff0d1_56%,#ffe6b4_100%)] px-6 py-7 shadow-[0_18px_44px_rgba(148,92,0,0.1)] ring-1 ring-[#f0dbab] lg:px-8"
+        class="px-6 py-7 rounded-[28px] bg-[linear-gradient(135deg,#fffaf0_0%,#fff0d1_56%,#ffe6b4_100%)] ring-1 ring-[#f0dbab] shadow-[0_18px_44px_rgba(148,92,0,0.1)] lg:px-8"
       >
         <div class="text-[13px] text-[#a27a2b] tracking-[0.16em] uppercase">
           Resume Builder
         </div>
-        <h1 class="mt-4 text-[34px] text-[#24180c] font-semibold">
+        <h1 class="text-[34px] text-[#24180c] font-semibold mt-4">
           分步填写在线简历
         </h1>
-        <p class="mt-4 max-w-[820px] text-[15px] text-[#73572d] leading-8">
+        <p class="text-[15px] text-[#73572d] leading-8 mt-4 max-w-[820px]">
           简历信息较多，当前改成分步填写流程。先把基础资料填完整，再继续补求职意向、教育经历、工作经历和项目亮点，这样更适合逐步完善。
         </p>
       </div>
     </section>
 
-    <section class="mx-auto mt-6 max-w-[1320px] px-4 lg:px-6">
-      <div class="grid gap-6 xl:grid-cols-[280px_minmax(0,1fr)]">
+    <section class="mx-auto mt-6 px-4 max-w-[1320px] lg:px-6">
+      <div class="gap-6 grid xl:grid-cols-[280px_minmax(0,1fr)]">
         <!-- 左侧步骤栏 -->
         <aside
-          class="rounded-[24px] bg-[#fffdf7] px-5 py-5 shadow-[0_14px_30px_rgba(148,92,0,0.08)] ring-1 ring-[#f2e3bc]"
+          class="px-5 py-5 rounded-[24px] bg-[#fffdf7] ring-1 ring-[#f2e3bc] shadow-[0_14px_30px_rgba(148,92,0,0.08)]"
         >
           <div class="text-[13px] text-[#a27a2b] tracking-[0.14em] uppercase">
             填写步骤
@@ -1256,7 +1256,7 @@ await useAsyncData(
               v-for="(step, index) in stepItems"
               :key="step.code"
               type="button"
-              class="w-full rounded-[18px] px-4 py-4 text-left transition"
+              class="px-4 py-4 text-left rounded-[18px] w-full transition"
               :class="
                 isStepCurrent(step.code)
                   ? 'bg-[linear-gradient(135deg,#fff7e7_0%,#ffefcd_100%)] ring-1 ring-[#efcf87] shadow-[0_12px_24px_rgba(148,92,0,0.08)]'
@@ -1264,9 +1264,9 @@ await useAsyncData(
               "
               @click="goToStep(step.code)"
             >
-              <div class="flex items-start gap-3">
+              <div class="flex gap-3 items-start">
                 <div
-                  class="mt-0.5 h-[34px] w-[34px] flex items-center justify-center rounded-full text-[13px] font-semibold"
+                  class="text-[13px] font-semibold mt-0.5 rounded-full flex h-[34px] w-[34px] items-center justify-center"
                   :class="
                     isStepCurrent(step.code)
                       ? 'bg-[linear-gradient(135deg,#ffbe3b_0%,#ffa500_60%,#ea9400_100%)] text-white'
@@ -1277,22 +1277,22 @@ await useAsyncData(
                 >
                   {{ index + 1 }}
                 </div>
-                <div class="min-w-0 flex-1">
-                  <div class="flex items-center gap-2">
+                <div class="flex-1 min-w-0">
+                  <div class="flex gap-2 items-center">
                     <div class="text-[15px] text-[#24180c] font-semibold">
                       {{ step.title }}
                     </div>
                     <span
                       v-if="isStepCompleted(step.code)"
-                      class="rounded-full bg-[#eefaf0] px-2 py-0.5 text-[11px] text-[#2f8a4b] ring-1 ring-[#cfe9d6]"
+                      class="text-[11px] text-[#2f8a4b] px-2 py-0.5 rounded-full bg-[#eefaf0] ring-1 ring-[#cfe9d6]"
                     >
                       已保存
                     </span>
                   </div>
-                  <div class="mt-1 text-[12px] text-[#a27a2b]">
+                  <div class="text-[12px] text-[#a27a2b] mt-1">
                     {{ step.subtitle }}
                   </div>
-                  <div class="mt-2 text-[13px] text-[#6f6556] leading-6">
+                  <div class="text-[13px] text-[#6f6556] leading-6 mt-2">
                     {{ step.description }}
                   </div>
                 </div>
@@ -1303,24 +1303,24 @@ await useAsyncData(
 
         <!-- 右侧主体 -->
         <article
-          class="rounded-[24px] bg-white px-6 py-6 shadow-[0_14px_30px_rgba(148,92,0,0.08)] ring-1 ring-[#f1e4c6] lg:px-7 xl:px-8 xl:py-7"
+          class="px-6 py-6 rounded-[24px] bg-white ring-1 ring-[#f1e4c6] shadow-[0_14px_30px_rgba(148,92,0,0.08)] lg:px-7 xl:px-8 xl:py-7"
         >
-          <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-3 items-center justify-between">
             <div>
               <div
                 class="text-[13px] text-[#a27a2b] tracking-[0.14em] uppercase"
               >
                 当前步骤
               </div>
-              <div class="mt-2 text-[28px] text-[#24180c] font-semibold">
+              <div class="text-[28px] text-[#24180c] font-semibold mt-2">
                 {{ currentStepMeta.title }}
               </div>
-              <div class="mt-2 text-[14px] text-[#6f6556] leading-7">
+              <div class="text-[14px] text-[#6f6556] leading-7 mt-2">
                 {{ currentStepMeta.description }}
               </div>
             </div>
             <div
-              class="rounded-full bg-[#fff4dc] px-4 py-2 text-[13px] text-[#8d6517] ring-1 ring-[#eed39a]"
+              class="text-[13px] text-[#8d6517] px-4 py-2 rounded-full bg-[#fff4dc] ring-1 ring-[#eed39a]"
             >
               {{ resumeId ? `正在编辑简历 #${resumeId}` : "首次填写基础资料" }}
             </div>
@@ -1328,7 +1328,7 @@ await useAsyncData(
 
           <div
             v-if="errorMessage"
-            class="mt-5 rounded-[16px] bg-[#fff2ef] px-4 py-3 text-[13px] text-[#c24d2c] leading-6 ring-1 ring-[#f4cabd]"
+            class="text-[13px] text-[#c24d2c] leading-6 mt-5 px-4 py-3 rounded-[16px] bg-[#fff2ef] ring-1 ring-[#f4cabd]"
           >
             {{ errorMessage }}
           </div>
@@ -1338,26 +1338,26 @@ await useAsyncData(
           ============================================================ -->
           <div
             v-if="currentStep === 'basic'"
-            class="mt-6 rounded-[20px] bg-[linear-gradient(180deg,#fffdf8_0%,#fff7e7_100%)] px-5 py-5 ring-1 ring-[#f4e3bd]"
+            class="mt-6 px-5 py-5 rounded-[20px] bg-[linear-gradient(180deg,#fffdf8_0%,#fff7e7_100%)] ring-1 ring-[#f4e3bd]"
           >
             <div class="text-[18px] text-[#24180c] font-semibold">
               基础资料表单
             </div>
             <div
               v-if="isLoadingResume"
-              class="mt-4 rounded-[16px] bg-white px-4 py-10 text-center text-[14px] text-[#7f6f4f] ring-1 ring-[#f0dfb9]"
+              class="text-[14px] text-[#7f6f4f] mt-4 px-4 py-10 text-center rounded-[16px] bg-white ring-1 ring-[#f0dfb9]"
             >
               正在加载基础资料...
             </div>
             <div
               v-else
-              class="grid mt-4 gap-4 md:grid-cols-2 xl:grid-cols-3 xl:gap-5"
+              class="mt-4 gap-4 grid xl:gap-5 md:grid-cols-2 xl:grid-cols-3"
             >
               <div class="text-[13px] text-[#8a6b34] space-y-2">
                 <span>头像</span>
-                <div class="flex items-center gap-4">
+                <div class="flex gap-4 items-center">
                   <div
-                    class="relative h-[88px] w-[88px] shrink-0 overflow-hidden rounded-[16px] bg-[#f8f1df] ring-1 ring-[#ecd8a9]"
+                    class="rounded-[16px] bg-[#f8f1df] shrink-0 h-[88px] w-[88px] ring-1 ring-[#ecd8a9] relative overflow-hidden"
                   >
                     <img
                       v-if="avatarPreviewUrl"
@@ -1367,16 +1367,16 @@ await useAsyncData(
                     >
                     <span
                       v-else-if="basicForm.avatar"
-                      class="h-full flex items-center justify-center text-[11px] text-[#a27a2b]"
+                      class="text-[11px] text-[#a27a2b] flex h-full items-center justify-center"
                     >已上传</span>
                     <span
                       v-else
-                      class="h-full flex items-center justify-center text-[11px] text-[#a27a2b]"
+                      class="text-[11px] text-[#a27a2b] flex h-full items-center justify-center"
                     >暂无</span>
                   </div>
                   <div class="flex flex-col gap-2">
                     <label
-                      class="h-[36px] inline-flex cursor-pointer items-center rounded-[12px] bg-[#fff4dc] px-3 text-[12px] text-[#8b6418] ring-1 ring-[#eed39a]"
+                      class="text-[12px] text-[#8b6418] px-3 rounded-[12px] bg-[#fff4dc] inline-flex h-[36px] cursor-pointer ring-1 ring-[#eed39a] items-center"
                     >
                       {{ isUploadingAvatar ? "上传中..." : "选择图片" }}
                       <input
@@ -1390,7 +1390,7 @@ await useAsyncData(
                     <button
                       v-if="basicForm.avatar"
                       type="button"
-                      class="h-[36px] rounded-[12px] bg-[#fff2ef] px-3 text-[12px] text-[#c24d2c] ring-1 ring-[#f4cabd]"
+                      class="text-[12px] text-[#c24d2c] px-3 rounded-[12px] bg-[#fff2ef] h-[36px] ring-1 ring-[#f4cabd]"
                       @click="handleAvatarRemove"
                     >
                       移除头像
@@ -1426,7 +1426,7 @@ await useAsyncData(
                   <label
                     v-for="opt in genderOptions.filter((o) => o.value !== 0)"
                     :key="opt.value"
-                    class="flex cursor-pointer items-center gap-1.5 border rounded-[12px] px-4 py-2 text-[13px] transition"
+                    class="text-[13px] px-4 py-2 border rounded-[12px] flex gap-1.5 cursor-pointer transition items-center"
                     :class="
                       basicForm.gender === opt.value
                         ? 'border-[#ffa500] bg-[#fff7e6] text-[#8f6310] font-medium'
@@ -1460,7 +1460,7 @@ await useAsyncData(
                       (o) => o.value !== 0,
                     )"
                     :key="opt.value"
-                    class="flex cursor-pointer items-center gap-1.5 border rounded-[12px] px-4 py-2 text-[13px] transition"
+                    class="text-[13px] px-4 py-2 border rounded-[12px] flex gap-1.5 cursor-pointer transition items-center"
                     :class="
                       basicForm.maritalStatus === opt.value
                         ? 'border-[#ffa500] bg-[#fff7e6] text-[#8f6310] font-medium'
@@ -1480,7 +1480,7 @@ await useAsyncData(
                       (o) => o.value !== 0,
                     )"
                     :key="opt.value"
-                    class="flex cursor-pointer items-center gap-1.5 border rounded-[12px] px-4 py-2 text-[13px] transition"
+                    class="text-[13px] px-4 py-2 border rounded-[12px] flex gap-1.5 cursor-pointer transition items-center"
                     :class="
                       basicForm.currentIdentity === opt.value
                         ? 'border-[#ffa500] bg-[#fff7e6] text-[#8f6310] font-medium'
@@ -1536,7 +1536,7 @@ await useAsyncData(
             <div class="mt-6 flex flex-wrap gap-3">
               <button
                 type="button"
-                class="h-[50px] rounded-[16px] border-none bg-[linear-gradient(135deg,#ffbe3b_0%,#ffa500_60%,#ea9400_100%)] px-6 text-[16px] text-white font-semibold shadow-[0_14px_28px_rgba(255,165,0,0.22)] disabled:cursor-not-allowed disabled:opacity-60"
+                class="text-[16px] text-white font-semibold px-6 rounded-[16px] border-none bg-[linear-gradient(135deg,#ffbe3b_0%,#ffa500_60%,#ea9400_100%)] h-[50px] shadow-[0_14px_28px_rgba(255,165,0,0.22)] disabled:opacity-60 disabled:cursor-not-allowed"
                 :disabled="isSaving"
                 @click="submitBasicDraft(false)"
               >
@@ -1544,7 +1544,7 @@ await useAsyncData(
               </button>
               <button
                 type="button"
-                class="h-[50px] border border-[#eed39a] rounded-[16px] bg-white px-6 text-[16px] text-[#8b6418] font-semibold disabled:cursor-not-allowed disabled:opacity-60"
+                class="text-[16px] text-[#8b6418] font-semibold px-6 border border-[#eed39a] rounded-[16px] bg-white h-[50px] disabled:opacity-60 disabled:cursor-not-allowed"
                 :disabled="isSaving"
                 @click="submitBasicDraft(true)"
               >
@@ -1558,16 +1558,16 @@ await useAsyncData(
           ============================================================ -->
           <div
             v-else-if="currentStep === 'intention'"
-            class="mt-6 rounded-[20px] bg-[linear-gradient(180deg,#fffdf8_0%,#fff7e7_100%)] px-5 py-5 ring-1 ring-[#f4e3bd]"
+            class="mt-6 px-5 py-5 rounded-[20px] bg-[linear-gradient(180deg,#fffdf8_0%,#fff7e7_100%)] ring-1 ring-[#f4e3bd]"
           >
-            <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-3 items-center justify-between">
               <div class="text-[18px] text-[#24180c] font-semibold">
                 求职意向
               </div>
               <button
                 v-if="resumeId"
                 type="button"
-                class="h-[42px] rounded-[14px] border-none bg-[linear-gradient(135deg,#ffbe3b_0%,#ffa500_60%,#ea9400_100%)] px-5 text-[14px] text-white font-semibold shadow-[0_10px_20px_rgba(255,165,0,0.18)]"
+                class="text-[14px] text-white font-semibold px-5 rounded-[14px] border-none bg-[linear-gradient(135deg,#ffbe3b_0%,#ffa500_60%,#ea9400_100%)] h-[42px] shadow-[0_10px_20px_rgba(255,165,0,0.18)]"
                 @click="openAddIntention"
               >
                 + 添加求职意向
@@ -1576,19 +1576,19 @@ await useAsyncData(
 
             <div
               v-if="!resumeId"
-              class="mt-4 rounded-[16px] bg-white px-4 py-10 text-center text-[14px] text-[#7f6f4f] ring-1 ring-[#f0dfb9]"
+              class="text-[14px] text-[#7f6f4f] mt-4 px-4 py-10 text-center rounded-[16px] bg-white ring-1 ring-[#f0dfb9]"
             >
               请先完成并保存基础资料。
             </div>
             <div
               v-else-if="isLoadingIntentions"
-              class="mt-4 rounded-[16px] bg-white px-4 py-10 text-center text-[14px] text-[#7f6f4f] ring-1 ring-[#f0dfb9]"
+              class="text-[14px] text-[#7f6f4f] mt-4 px-4 py-10 text-center rounded-[16px] bg-white ring-1 ring-[#f0dfb9]"
             >
               正在加载求职意向...
             </div>
             <div
               v-else-if="intentionList.length === 0"
-              class="mt-4 rounded-[16px] bg-white px-4 py-10 text-center text-[14px] text-[#7f6f4f] ring-1 ring-[#f0dfb9]"
+              class="text-[14px] text-[#7f6f4f] mt-4 px-4 py-10 text-center rounded-[16px] bg-white ring-1 ring-[#f0dfb9]"
             >
               暂无求职意向，点击上方按钮添加。
             </div>
@@ -1596,10 +1596,10 @@ await useAsyncData(
               <div
                 v-for="item in intentionList"
                 :key="item.id"
-                class="rounded-[16px] bg-white px-5 py-4 ring-1 ring-[#ecd8a9]"
+                class="px-5 py-4 rounded-[16px] bg-white ring-1 ring-[#ecd8a9]"
               >
-                <div class="flex items-start justify-between gap-3">
-                  <div class="min-w-0 flex-1">
+                <div class="flex gap-3 items-start justify-between">
+                  <div class="flex-1 min-w-0">
                     <div class="text-[15px] text-[#24180c] font-semibold">
                       {{
                         item.job_status === 1
@@ -1622,7 +1622,7 @@ await useAsyncData(
                               : ""
                       }}
                     </div>
-                    <div class="mt-1 text-[13px] text-[#5f5549]">
+                    <div class="text-[13px] text-[#5f5549] mt-1">
                       {{
                         item.expected_industry_codes?.length
                           ? item.expected_industry_codes
@@ -1637,7 +1637,7 @@ await useAsyncData(
                           : ""
                       }}
                     </div>
-                    <div class="mt-2 text-[13px] text-[#8a6e45]">
+                    <div class="text-[13px] text-[#8a6e45] mt-2">
                       <span v-if="item.expected_city_code">{{
                         metaStore.buildAreaLabel(item.expected_city_code)
                       }}</span>
@@ -1660,14 +1660,14 @@ await useAsyncData(
                   <div class="flex shrink-0 gap-2">
                     <button
                       type="button"
-                      class="rounded-[10px] bg-[#fff7e7] px-3 py-1.5 text-[12px] text-[#8b6418] ring-1 ring-[#eed39a]"
+                      class="text-[12px] text-[#8b6418] px-3 py-1.5 rounded-[10px] bg-[#fff7e7] ring-1 ring-[#eed39a]"
                       @click="openEditIntention(item)"
                     >
                       编辑
                     </button>
                     <button
                       type="button"
-                      class="rounded-[10px] bg-[#fff2ef] px-3 py-1.5 text-[12px] text-[#c24d2c] ring-1 ring-[#f4cabd]"
+                      class="text-[12px] text-[#c24d2c] px-3 py-1.5 rounded-[10px] bg-[#fff2ef] ring-1 ring-[#f4cabd]"
                       @click="removeIntention(item.id)"
                     >
                       删除
@@ -1683,16 +1683,16 @@ await useAsyncData(
           ============================================================ -->
           <div
             v-else-if="currentStep === 'education'"
-            class="mt-6 rounded-[20px] bg-[linear-gradient(180deg,#fffdf8_0%,#fff7e7_100%)] px-5 py-5 ring-1 ring-[#f4e3bd]"
+            class="mt-6 px-5 py-5 rounded-[20px] bg-[linear-gradient(180deg,#fffdf8_0%,#fff7e7_100%)] ring-1 ring-[#f4e3bd]"
           >
-            <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-3 items-center justify-between">
               <div class="text-[18px] text-[#24180c] font-semibold">
                 教育经历
               </div>
               <button
                 v-if="resumeId"
                 type="button"
-                class="h-[42px] rounded-[14px] border-none bg-[linear-gradient(135deg,#ffbe3b_0%,#ffa500_60%,#ea9400_100%)] px-5 text-[14px] text-white font-semibold shadow-[0_10px_20px_rgba(255,165,0,0.18)]"
+                class="text-[14px] text-white font-semibold px-5 rounded-[14px] border-none bg-[linear-gradient(135deg,#ffbe3b_0%,#ffa500_60%,#ea9400_100%)] h-[42px] shadow-[0_10px_20px_rgba(255,165,0,0.18)]"
                 @click="openAddEducation"
               >
                 + 添加教育经历
@@ -1701,19 +1701,19 @@ await useAsyncData(
 
             <div
               v-if="!resumeId"
-              class="mt-4 rounded-[16px] bg-white px-4 py-10 text-center text-[14px] text-[#7f6f4f] ring-1 ring-[#f0dfb9]"
+              class="text-[14px] text-[#7f6f4f] mt-4 px-4 py-10 text-center rounded-[16px] bg-white ring-1 ring-[#f0dfb9]"
             >
               请先完成并保存基础资料。
             </div>
             <div
               v-else-if="isLoadingEducations"
-              class="mt-4 rounded-[16px] bg-white px-4 py-10 text-center text-[14px] text-[#7f6f4f] ring-1 ring-[#f0dfb9]"
+              class="text-[14px] text-[#7f6f4f] mt-4 px-4 py-10 text-center rounded-[16px] bg-white ring-1 ring-[#f0dfb9]"
             >
               正在加载教育经历...
             </div>
             <div
               v-else-if="educationList.length === 0"
-              class="mt-4 rounded-[16px] bg-white px-4 py-10 text-center text-[14px] text-[#7f6f4f] ring-1 ring-[#f0dfb9]"
+              class="text-[14px] text-[#7f6f4f] mt-4 px-4 py-10 text-center rounded-[16px] bg-white ring-1 ring-[#f0dfb9]"
             >
               暂无教育经历，点击上方按钮添加。
             </div>
@@ -1721,14 +1721,14 @@ await useAsyncData(
               <div
                 v-for="item in educationList"
                 :key="item.id"
-                class="rounded-[16px] bg-white px-5 py-4 ring-1 ring-[#ecd8a9]"
+                class="px-5 py-4 rounded-[16px] bg-white ring-1 ring-[#ecd8a9]"
               >
-                <div class="flex items-start justify-between gap-3">
-                  <div class="min-w-0 flex-1">
+                <div class="flex gap-3 items-start justify-between">
+                  <div class="flex-1 min-w-0">
                     <div class="text-[15px] text-[#24180c] font-semibold">
                       {{ item.school_name }}
                     </div>
-                    <div class="mt-1 text-[13px] text-[#5f5549]">
+                    <div class="text-[13px] text-[#5f5549] mt-1">
                       {{ item.major
                       }}{{
                         item.degree
@@ -1736,7 +1736,7 @@ await useAsyncData(
                           : ""
                       }}
                     </div>
-                    <div class="mt-2 text-[13px] text-[#8a6e45]">
+                    <div class="text-[13px] text-[#8a6e45] mt-2">
                       {{ item.start_date }} ~
                       {{ item.is_current ? "至今" : item.end_date || ""
                       }}{{
@@ -1749,7 +1749,7 @@ await useAsyncData(
                     </div>
                     <div
                       v-if="item.description"
-                      class="mt-2 text-[13px] text-[#6f6556] leading-6"
+                      class="text-[13px] text-[#6f6556] leading-6 mt-2"
                     >
                       {{ item.description }}
                     </div>
@@ -1757,14 +1757,14 @@ await useAsyncData(
                   <div class="flex shrink-0 gap-2">
                     <button
                       type="button"
-                      class="rounded-[10px] bg-[#fff7e7] px-3 py-1.5 text-[12px] text-[#8b6418] ring-1 ring-[#eed39a]"
+                      class="text-[12px] text-[#8b6418] px-3 py-1.5 rounded-[10px] bg-[#fff7e7] ring-1 ring-[#eed39a]"
                       @click="openEditEducation(item)"
                     >
                       编辑
                     </button>
                     <button
                       type="button"
-                      class="rounded-[10px] bg-[#fff2ef] px-3 py-1.5 text-[12px] text-[#c24d2c] ring-1 ring-[#f4cabd]"
+                      class="text-[12px] text-[#c24d2c] px-3 py-1.5 rounded-[10px] bg-[#fff2ef] ring-1 ring-[#f4cabd]"
                       @click="removeEducation(item.id)"
                     >
                       删除
@@ -1780,16 +1780,16 @@ await useAsyncData(
           ============================================================ -->
           <div
             v-else-if="currentStep === 'work'"
-            class="mt-6 rounded-[20px] bg-[linear-gradient(180deg,#fffdf8_0%,#fff7e7_100%)] px-5 py-5 ring-1 ring-[#f4e3bd]"
+            class="mt-6 px-5 py-5 rounded-[20px] bg-[linear-gradient(180deg,#fffdf8_0%,#fff7e7_100%)] ring-1 ring-[#f4e3bd]"
           >
-            <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-3 items-center justify-between">
               <div class="text-[18px] text-[#24180c] font-semibold">
                 工作经历
               </div>
               <button
                 v-if="resumeId"
                 type="button"
-                class="h-[42px] rounded-[14px] border-none bg-[linear-gradient(135deg,#ffbe3b_0%,#ffa500_60%,#ea9400_100%)] px-5 text-[14px] text-white font-semibold shadow-[0_10px_20px_rgba(255,165,0,0.18)]"
+                class="text-[14px] text-white font-semibold px-5 rounded-[14px] border-none bg-[linear-gradient(135deg,#ffbe3b_0%,#ffa500_60%,#ea9400_100%)] h-[42px] shadow-[0_10px_20px_rgba(255,165,0,0.18)]"
                 @click="openAddWork"
               >
                 + 添加工作经历
@@ -1798,19 +1798,19 @@ await useAsyncData(
 
             <div
               v-if="!resumeId"
-              class="mt-4 rounded-[16px] bg-white px-4 py-10 text-center text-[14px] text-[#7f6f4f] ring-1 ring-[#f0dfb9]"
+              class="text-[14px] text-[#7f6f4f] mt-4 px-4 py-10 text-center rounded-[16px] bg-white ring-1 ring-[#f0dfb9]"
             >
               请先完成并保存基础资料。
             </div>
             <div
               v-else-if="isLoadingWorks"
-              class="mt-4 rounded-[16px] bg-white px-4 py-10 text-center text-[14px] text-[#7f6f4f] ring-1 ring-[#f0dfb9]"
+              class="text-[14px] text-[#7f6f4f] mt-4 px-4 py-10 text-center rounded-[16px] bg-white ring-1 ring-[#f0dfb9]"
             >
               正在加载工作经历...
             </div>
             <div
               v-else-if="workList.length === 0"
-              class="mt-4 rounded-[16px] bg-white px-4 py-10 text-center text-[14px] text-[#7f6f4f] ring-1 ring-[#f0dfb9]"
+              class="text-[14px] text-[#7f6f4f] mt-4 px-4 py-10 text-center rounded-[16px] bg-white ring-1 ring-[#f0dfb9]"
             >
               暂无工作经历，点击上方按钮添加。
             </div>
@@ -1818,18 +1818,18 @@ await useAsyncData(
               <div
                 v-for="item in workList"
                 :key="item.id"
-                class="rounded-[16px] bg-white px-5 py-4 ring-1 ring-[#ecd8a9]"
+                class="px-5 py-4 rounded-[16px] bg-white ring-1 ring-[#ecd8a9]"
               >
-                <div class="flex items-start justify-between gap-3">
-                  <div class="min-w-0 flex-1">
+                <div class="flex gap-3 items-start justify-between">
+                  <div class="flex-1 min-w-0">
                     <div class="text-[15px] text-[#24180c] font-semibold">
                       {{ item.company_name }}
                     </div>
-                    <div class="mt-1 text-[13px] text-[#5f5549]">
+                    <div class="text-[13px] text-[#5f5549] mt-1">
                       {{ item.position
                       }}{{ item.department ? ` · ${item.department}` : "" }}
                     </div>
-                    <div class="mt-2 text-[13px] text-[#8a6e45]">
+                    <div class="text-[13px] text-[#8a6e45] mt-2">
                       {{ item.start_date }} ~
                       {{ item.is_current ? "至今" : item.end_date || "" }}
                       {{
@@ -1844,7 +1844,7 @@ await useAsyncData(
                     </div>
                     <div
                       v-if="item.description"
-                      class="mt-2 text-[13px] text-[#6f6556] leading-6"
+                      class="text-[13px] text-[#6f6556] leading-6 mt-2"
                     >
                       {{ item.description }}
                     </div>
@@ -1852,14 +1852,14 @@ await useAsyncData(
                   <div class="flex shrink-0 gap-2">
                     <button
                       type="button"
-                      class="rounded-[10px] bg-[#fff7e7] px-3 py-1.5 text-[12px] text-[#8b6418] ring-1 ring-[#eed39a]"
+                      class="text-[12px] text-[#8b6418] px-3 py-1.5 rounded-[10px] bg-[#fff7e7] ring-1 ring-[#eed39a]"
                       @click="openEditWork(item)"
                     >
                       编辑
                     </button>
                     <button
                       type="button"
-                      class="rounded-[10px] bg-[#fff2ef] px-3 py-1.5 text-[12px] text-[#c24d2c] ring-1 ring-[#f4cabd]"
+                      class="text-[12px] text-[#c24d2c] px-3 py-1.5 rounded-[10px] bg-[#fff2ef] ring-1 ring-[#f4cabd]"
                       @click="removeWork(item.id)"
                     >
                       删除
@@ -1875,22 +1875,22 @@ await useAsyncData(
           ============================================================ -->
           <div
             v-else-if="currentStep === 'project'"
-            class="mt-6 rounded-[20px] bg-[linear-gradient(180deg,#fffdf8_0%,#fff7e7_100%)] px-5 py-5 ring-1 ring-[#f4e3bd]"
+            class="mt-6 px-5 py-5 rounded-[20px] bg-[linear-gradient(180deg,#fffdf8_0%,#fff7e7_100%)] ring-1 ring-[#f4e3bd]"
           >
             <div class="text-[18px] text-[#24180c] font-semibold">
               简历附件
             </div>
             <div class="mt-4 space-y-4">
               <div
-                class="rounded-[16px] bg-white px-5 py-4 ring-1 ring-[#ecd8a9]"
+                class="px-5 py-4 rounded-[16px] bg-white ring-1 ring-[#ecd8a9]"
               >
                 <div class="text-[14px] text-[#5f5549] leading-6">
                   上传你的简历文件（PDF /
                   Word），方便招聘方下载查看。上传后文件将关联到当前简历。
                 </div>
-                <div class="mt-4 flex flex-wrap items-center gap-4">
+                <div class="mt-4 flex flex-wrap gap-4 items-center">
                   <label
-                    class="h-[44px] inline-flex cursor-pointer items-center gap-2 rounded-[14px] bg-[#fff4dc] px-4 text-[14px] text-[#8b6418] ring-1 ring-[#eed39a]"
+                    class="text-[14px] text-[#8b6418] px-4 rounded-[14px] bg-[#fff4dc] inline-flex gap-2 h-[44px] cursor-pointer ring-1 ring-[#eed39a] items-center"
                   >
                     <span class="i-carbon-upload text-[16px]" />
                     {{ isUploadingResume ? "上传中..." : "选择文件" }}
@@ -1902,20 +1902,20 @@ await useAsyncData(
                       @change="onResumeFileInput"
                     >
                   </label>
-                  <div v-if="basicForm.fileName" class="min-w-0 flex-1">
+                  <div v-if="basicForm.fileName" class="flex-1 min-w-0">
                     <div
-                      class="truncate text-[14px] text-[#24180c] font-medium"
+                      class="text-[14px] text-[#24180c] font-medium truncate"
                     >
                       {{ basicForm.fileName }}
                     </div>
-                    <div class="mt-0.5 text-[12px] text-[#8a6e45]">
+                    <div class="text-[12px] text-[#8a6e45] mt-0.5">
                       {{ basicForm.fileExt?.toUpperCase() }} 文件 · 已上传
                     </div>
                   </div>
                   <button
                     v-if="basicForm.fileUrl"
                     type="button"
-                    class="h-[36px] rounded-[12px] bg-[#fff2ef] px-3 text-[12px] text-[#c24d2c] ring-1 ring-[#f4cabd]"
+                    class="text-[12px] text-[#c24d2c] px-3 rounded-[12px] bg-[#fff2ef] h-[36px] ring-1 ring-[#f4cabd]"
                     @click="handleResumeFileRemove"
                   >
                     移除文件
@@ -1930,18 +1930,18 @@ await useAsyncData(
           ============================================================ -->
           <div
             v-else
-            class="mt-6 rounded-[20px] bg-[linear-gradient(180deg,#fffdf8_0%,#fff7e7_100%)] px-5 py-6 ring-1 ring-[#f4e3bd]"
+            class="mt-6 px-5 py-6 rounded-[20px] bg-[linear-gradient(180deg,#fffdf8_0%,#fff7e7_100%)] ring-1 ring-[#f4e3bd]"
           >
             <div class="text-[18px] text-[#24180c] font-semibold">
               {{ currentStepMeta.title }}
             </div>
-            <div class="mt-3 text-[14px] text-[#6f6556] leading-7">
+            <div class="text-[14px] text-[#6f6556] leading-7 mt-3">
               这一部分下一步继续细化，目前先把流程拆开，避免一页堆太多内容。
             </div>
             <div class="mt-5 flex flex-wrap gap-3">
               <button
                 type="button"
-                class="h-[46px] border border-[#eed39a] rounded-[14px] bg-white px-5 text-[15px] text-[#8b6418] font-semibold"
+                class="text-[15px] text-[#8b6418] font-semibold px-5 border border-[#eed39a] rounded-[14px] bg-white h-[46px]"
                 @click="goToStep('basic')"
               >
                 返回基础资料
@@ -1949,7 +1949,7 @@ await useAsyncData(
               <button
                 v-if="nextStepMeta"
                 type="button"
-                class="h-[46px] rounded-[14px] border-none bg-[linear-gradient(135deg,#ffbe3b_0%,#ffa500_60%,#ea9400_100%)] px-5 text-[15px] text-white font-semibold"
+                class="text-[15px] text-white font-semibold px-5 rounded-[14px] border-none bg-[linear-gradient(135deg,#ffbe3b_0%,#ffa500_60%,#ea9400_100%)] h-[46px]"
                 @click="goToStep(nextStepMeta.code)"
               >
                 查看下一步
@@ -1965,23 +1965,23 @@ await useAsyncData(
   <Teleport to="body">
     <div
       v-if="showEducationModal"
-      class="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#24180c]/40 px-4 py-12"
+      class="px-4 py-12 bg-[#24180c]/40 flex items-start inset-0 justify-center fixed z-50 overflow-y-auto"
       @click.self="showEducationModal = false"
     >
       <div
-        class="max-w-[620px] w-full rounded-[24px] bg-white p-6 shadow-[0_18px_44px_rgba(148,92,0,0.18)] ring-1 ring-[#f1e4c6]"
+        class="p-6 rounded-[24px] bg-white max-w-[620px] w-full ring-1 ring-[#f1e4c6] shadow-[0_18px_44px_rgba(148,92,0,0.18)]"
       >
         <div class="text-[18px] text-[#24180c] font-semibold">
           {{ editingEducationId ? "编辑教育经历" : "新增教育经历" }}
         </div>
-        <div class="grid mt-5 gap-4 md:grid-cols-2">
+        <div class="mt-5 gap-4 grid md:grid-cols-2">
           <ResumeField
             v-model="educationForm.schoolName"
             label="学校名称"
             placeholder="请输入学校名称"
             wrapper-class="md:col-span-2"
           />
-          <div class="text-[13px] text-[#8a6b34] md:col-span-2 space-y-2">
+          <div class="text-[13px] text-[#8a6b34] space-y-2 md:col-span-2">
             <span>专业</span>
             <NCascader
               v-model:value="educationMajorCode"
@@ -1994,7 +1994,7 @@ await useAsyncData(
               @update:value="onMajorChange"
             />
           </div>
-          <div class="text-[13px] text-[#8a6b34] md:col-span-2 space-y-2">
+          <div class="text-[13px] text-[#8a6b34] space-y-2 md:col-span-2">
             <span>学历</span>
             <div class="flex flex-wrap gap-2">
               <label
@@ -2002,7 +2002,7 @@ await useAsyncData(
                   (o) => o.value !== 0,
                 )"
                 :key="opt.value"
-                class="flex cursor-pointer items-center gap-1.5 border rounded-[12px] px-4 py-2 text-[13px] transition"
+                class="text-[13px] px-4 py-2 border rounded-[12px] flex gap-1.5 cursor-pointer transition items-center"
                 :class="
                   educationForm.degree === opt.value
                     ? 'border-[#ffa500] bg-[#fff7e6] text-[#8f6310] font-medium'
@@ -2014,13 +2014,13 @@ await useAsyncData(
               </label>
             </div>
           </div>
-          <div class="text-[13px] text-[#8a6b34] md:col-span-2 space-y-2">
+          <div class="text-[13px] text-[#8a6b34] space-y-2 md:col-span-2">
             <span>学习方式</span>
             <div class="flex gap-2">
               <label
                 v-for="opt in educationTypeOptions"
                 :key="opt.value"
-                class="flex cursor-pointer items-center gap-1.5 border rounded-[12px] px-4 py-2 text-[13px] transition"
+                class="text-[13px] px-4 py-2 border rounded-[12px] flex gap-1.5 cursor-pointer transition items-center"
                 :class="
                   educationForm.educationType === opt.value
                     ? 'border-[#ffa500] bg-[#fff7e6] text-[#8f6310] font-medium'
@@ -2054,11 +2054,11 @@ await useAsyncData(
             />
           </div>
           <label
-            class="flex items-center gap-3 rounded-[14px] bg-white px-4 py-3 text-[13px] text-[#8a6b34] ring-1 ring-[#ecd8a9] md:col-span-2"
+            class="text-[13px] text-[#8a6b34] px-4 py-3 rounded-[14px] bg-white flex gap-3 ring-1 ring-[#ecd8a9] items-center md:col-span-2"
           ><input
             v-model="educationForm.isCurrent"
             type="checkbox"
-            class="h-[16px] w-[16px] border border-[#d8b96f] rounded text-[#ffa500]"
+            class="text-[#ffa500] border border-[#d8b96f] rounded h-[16px] w-[16px]"
           ><span>至今在读</span></label>
           <ResumeTextarea
             v-model="educationForm.description"
@@ -2068,17 +2068,17 @@ await useAsyncData(
             wrapper-class="md:col-span-2"
           />
         </div>
-        <div class="mt-5 flex justify-end gap-3">
+        <div class="mt-5 flex gap-3 justify-end">
           <button
             type="button"
-            class="h-[44px] border border-[#eed39a] rounded-[14px] bg-white px-5 text-[14px] text-[#8b6418] font-semibold"
+            class="text-[14px] text-[#8b6418] font-semibold px-5 border border-[#eed39a] rounded-[14px] bg-white h-[44px]"
             @click="showEducationModal = false"
           >
             取消
           </button>
           <button
             type="button"
-            class="h-[44px] rounded-[14px] border-none bg-[linear-gradient(135deg,#ffbe3b_0%,#ffa500_60%,#ea9400_100%)] px-5 text-[14px] text-white font-semibold"
+            class="text-[14px] text-white font-semibold px-5 rounded-[14px] border-none bg-[linear-gradient(135deg,#ffbe3b_0%,#ffa500_60%,#ea9400_100%)] h-[44px]"
             :disabled="
               isSaving
                 || !educationForm.schoolName.trim()
@@ -2097,23 +2097,23 @@ await useAsyncData(
   <Teleport to="body">
     <div
       v-if="showWorkModal"
-      class="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#24180c]/40 px-4 py-12"
+      class="px-4 py-12 bg-[#24180c]/40 flex items-start inset-0 justify-center fixed z-50 overflow-y-auto"
       @click.self="showWorkModal = false"
     >
       <div
-        class="max-w-[620px] w-full rounded-[24px] bg-white p-6 shadow-[0_18px_44px_rgba(148,92,0,0.18)] ring-1 ring-[#f1e4c6]"
+        class="p-6 rounded-[24px] bg-white max-w-[620px] w-full ring-1 ring-[#f1e4c6] shadow-[0_18px_44px_rgba(148,92,0,0.18)]"
       >
         <div class="text-[18px] text-[#24180c] font-semibold">
           {{ editingWorkId ? "编辑工作经历" : "新增工作经历" }}
         </div>
-        <div class="grid mt-5 gap-4 md:grid-cols-2">
+        <div class="mt-5 gap-4 grid md:grid-cols-2">
           <ResumeField
             v-model="workForm.companyName"
             label="公司名称"
             placeholder="请输入公司名称"
             wrapper-class="md:col-span-2"
           />
-          <div class="text-[13px] text-[#8a6b34] md:col-span-2 space-y-2">
+          <div class="text-[13px] text-[#8a6b34] space-y-2 md:col-span-2">
             <span>职位</span>
             <NCascader
               v-model:value="workForm.positionCode"
@@ -2131,13 +2131,13 @@ await useAsyncData(
             placeholder="请输入部门名称"
             wrapper-class="md:col-span-2"
           />
-          <div class="text-[13px] text-[#8a6b34] md:col-span-2 space-y-2">
+          <div class="text-[13px] text-[#8a6b34] space-y-2 md:col-span-2">
             <span>工作类型</span>
             <div class="flex gap-2">
               <label
                 v-for="opt in employmentTypeOptions"
                 :key="opt.value"
-                class="flex cursor-pointer items-center gap-1.5 border rounded-[12px] px-4 py-2 text-[13px] transition"
+                class="text-[13px] px-4 py-2 border rounded-[12px] flex gap-1.5 cursor-pointer transition items-center"
                 :class="
                   workForm.employmentType === opt.value
                     ? 'border-[#ffa500] bg-[#fff7e6] text-[#8f6310] font-medium'
@@ -2171,25 +2171,25 @@ await useAsyncData(
             />
           </div>
           <label
-            class="flex items-center gap-3 rounded-[14px] bg-white px-4 py-3 text-[13px] text-[#8a6b34] ring-1 ring-[#ecd8a9] md:col-span-2"
+            class="text-[13px] text-[#8a6b34] px-4 py-3 rounded-[14px] bg-white flex gap-3 ring-1 ring-[#ecd8a9] items-center md:col-span-2"
           ><input
             v-model="workForm.isCurrent"
             type="checkbox"
-            class="h-[16px] w-[16px] border border-[#d8b96f] rounded text-[#ffa500]"
+            class="text-[#ffa500] border border-[#d8b96f] rounded h-[16px] w-[16px]"
           ><span>至今在职</span></label>
-          <div class="text-[13px] text-[#8a6b34] md:col-span-2 space-y-2">
+          <div class="text-[13px] text-[#8a6b34] space-y-2 md:col-span-2">
             <span>工作描述</span>
             <div class="mb-2 flex gap-2">
               <button
                 type="button"
-                class="cursor-pointer border border-[#ecd8a9] rounded-[8px] bg-white px-3 py-1 text-[12px] text-[#6f5a31] transition hover:border-[#d8b96f]"
+                class="text-[12px] text-[#6f5a31] px-3 py-1 border border-[#ecd8a9] rounded-[8px] bg-white cursor-pointer transition hover:border-[#d8b96f]"
                 @click="workForm.description += '工作内容：'"
               >
                 工作内容
               </button>
               <button
                 type="button"
-                class="cursor-pointer border border-[#ecd8a9] rounded-[8px] bg-white px-3 py-1 text-[12px] text-[#6f5a31] transition hover:border-[#d8b96f]"
+                class="text-[12px] text-[#6f5a31] px-3 py-1 border border-[#ecd8a9] rounded-[8px] bg-white cursor-pointer transition hover:border-[#d8b96f]"
                 @click="workForm.description += '工作业绩：'"
               >
                 工作业绩
@@ -2203,17 +2203,17 @@ await useAsyncData(
             />
           </div>
         </div>
-        <div class="mt-5 flex justify-end gap-3">
+        <div class="mt-5 flex gap-3 justify-end">
           <button
             type="button"
-            class="h-[44px] border border-[#eed39a] rounded-[14px] bg-white px-5 text-[14px] text-[#8b6418] font-semibold"
+            class="text-[14px] text-[#8b6418] font-semibold px-5 border border-[#eed39a] rounded-[14px] bg-white h-[44px]"
             @click="showWorkModal = false"
           >
             取消
           </button>
           <button
             type="button"
-            class="h-[44px] rounded-[14px] border-none bg-[linear-gradient(135deg,#ffbe3b_0%,#ffa500_60%,#ea9400_100%)] px-5 text-[14px] text-white font-semibold"
+            class="text-[14px] text-white font-semibold px-5 rounded-[14px] border-none bg-[linear-gradient(135deg,#ffbe3b_0%,#ffa500_60%,#ea9400_100%)] h-[44px]"
             :disabled="
               isSaving
                 || !workForm.companyName.trim()
@@ -2233,23 +2233,23 @@ await useAsyncData(
   <Teleport to="body">
     <div
       v-if="showIntentionModal"
-      class="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#24180c]/40 px-4 py-12"
+      class="px-4 py-12 bg-[#24180c]/40 flex items-start inset-0 justify-center fixed z-50 overflow-y-auto"
       @click.self="showIntentionModal = false"
     >
       <div
-        class="max-w-[620px] w-full rounded-[24px] bg-white p-6 shadow-[0_18px_44px_rgba(148,92,0,0.18)] ring-1 ring-[#f1e4c6]"
+        class="p-6 rounded-[24px] bg-white max-w-[620px] w-full ring-1 ring-[#f1e4c6] shadow-[0_18px_44px_rgba(148,92,0,0.18)]"
       >
         <div class="text-[18px] text-[#24180c] font-semibold">
           {{ editingIntentionId ? "编辑求职意向" : "新增求职意向" }}
         </div>
-        <div class="grid mt-5 gap-4 md:grid-cols-2">
+        <div class="mt-5 gap-4 grid md:grid-cols-2">
           <div class="text-[13px] text-[#8a6b34] space-y-2">
             <span>求职状态</span>
             <div class="flex flex-wrap gap-2">
               <label
                 v-for="opt in jobStatusOptions"
                 :key="opt.value"
-                class="flex cursor-pointer items-center gap-1.5 border rounded-[12px] px-4 py-2 text-[13px] transition"
+                class="text-[13px] px-4 py-2 border rounded-[12px] flex gap-1.5 cursor-pointer transition items-center"
                 :class="
                   intentionForm.jobStatus === opt.value
                     ? 'border-[#ffa500] bg-[#fff7e6] text-[#8f6310] font-medium'
@@ -2267,7 +2267,7 @@ await useAsyncData(
               <label
                 v-for="opt in employmentTypeOptions"
                 :key="opt.value"
-                class="flex cursor-pointer items-center gap-1.5 border rounded-[12px] px-4 py-2 text-[13px] transition"
+                class="text-[13px] px-4 py-2 border rounded-[12px] flex gap-1.5 cursor-pointer transition items-center"
                 :class="
                   intentionForm.employmentType === opt.value
                     ? 'border-[#ffa500] bg-[#fff7e6] text-[#8f6310] font-medium'
@@ -2300,11 +2300,11 @@ await useAsyncData(
               />
             </div>
           </div>
-          <div class="text-[13px] text-[#8a6b34] md:col-span-2 space-y-2">
+          <div class="text-[13px] text-[#8a6b34] space-y-2 md:col-span-2">
             <span>期望行业（最多 3 条）</span>
             <div class="relative">
               <div
-                class="min-h-[46px] flex flex-wrap cursor-pointer items-center gap-1.5 border border-[#ecd8a9] rounded-[14px] bg-white px-4 py-2.5 text-[14px] text-[#24180c] transition hover:border-[#e0bd69]"
+                class="text-[14px] text-[#24180c] px-4 py-2.5 border border-[#ecd8a9] rounded-[14px] bg-white flex flex-wrap gap-1.5 min-h-[46px] cursor-pointer transition items-center hover:border-[#e0bd69]"
                 @click="showIndustryPanel = !showIndustryPanel"
               >
                 <span
@@ -2314,7 +2314,7 @@ await useAsyncData(
                 <span
                   v-for="code in intentionForm.selectedIndustryCodes"
                   :key="code"
-                  class="inline-flex items-center gap-1 rounded-[8px] bg-[#fff4dc] px-2 py-0.5 text-[12px] text-[#8b6418]"
+                  class="text-[12px] text-[#8b6418] px-2 py-0.5 rounded-[8px] bg-[#fff4dc] inline-flex gap-1 items-center"
                 >
                   {{ metaStore.buildIndustryLabelByCode(code) || code }}
                   <button
@@ -2328,17 +2328,17 @@ await useAsyncData(
               </div>
               <div
                 v-if="showIndustryPanel"
-                class="absolute left-0 right-0 top-full z-10 mt-1 flex rounded-[16px] bg-white shadow-[0_14px_30px_rgba(148,92,0,0.14)] ring-1 ring-[#f1e4c6]"
+                class="mt-1 rounded-[16px] bg-white flex ring-1 ring-[#f1e4c6] shadow-[0_14px_30px_rgba(148,92,0,0.14)] left-0 right-0 top-full absolute z-10"
               >
                 <div
-                  class="w-1/2 overflow-y-auto border-r border-[#f2e4c7] py-2"
+                  class="py-2 border-r border-[#f2e4c7] w-1/2 overflow-y-auto"
                   style="max-height: 260px"
                 >
                   <button
                     v-for="parent in metaStore.industries"
                     :key="parent.code"
                     type="button"
-                    class="w-full px-4 py-2.5 text-left text-[13px] transition"
+                    class="text-[13px] px-4 py-2.5 text-left w-full transition"
                     :class="
                       panelIndustryParentCode === parent.code
                         ? 'bg-[#fff4dc] text-[#8b6418] font-medium'
@@ -2350,18 +2350,18 @@ await useAsyncData(
                   </button>
                 </div>
                 <div
-                  class="w-1/2 overflow-y-auto py-2"
+                  class="py-2 w-1/2 overflow-y-auto"
                   style="max-height: 260px"
                 >
                   <button
                     v-for="item in panelChildIndustryItems"
                     :key="item.value"
                     type="button"
-                    class="w-full flex items-center gap-2 px-4 py-2.5 text-left text-[13px] text-[#5f5549] transition hover:bg-[#fffaf0]"
+                    class="text-[13px] text-[#5f5549] px-4 py-2.5 text-left flex gap-2 w-full transition items-center hover:bg-[#fffaf0]"
                     @click="toggleIndustrySelection(String(item.value))"
                   >
                     <span
-                      class="h-[18px] w-[18px] flex shrink-0 items-center justify-center rounded-[5px] text-[11px] ring-1"
+                      class="text-[11px] rounded-[5px] flex shrink-0 h-[18px] w-[18px] ring-1 items-center justify-center"
                       :class="
                         isIndustrySelected(String(item.value))
                           ? 'bg-[#ffa500] text-white ring-[#ffa500]'
@@ -2372,7 +2372,7 @@ await useAsyncData(
                   </button>
                   <div
                     v-if="panelChildIndustryItems.length === 0"
-                    class="px-4 py-8 text-center text-[12px] text-[#b6a27a]"
+                    class="text-[12px] text-[#b6a27a] px-4 py-8 text-center"
                   >
                     {{
                       panelIndustryParentCode
@@ -2384,7 +2384,7 @@ await useAsyncData(
               </div>
             </div>
           </div>
-          <div class="text-[13px] text-[#8a6b34] md:col-span-2 space-y-2">
+          <div class="text-[13px] text-[#8a6b34] space-y-2 md:col-span-2">
             <span>期望职位</span>
             <div class="flex gap-2">
               <NCascader
@@ -2398,26 +2398,26 @@ await useAsyncData(
             </div>
             <div class="text-[13px] text-[#8a6b34] space-y-2">
               <span>最低期望薪资(千元)</span>
-              <div class="flex items-center gap-2">
+              <div class="flex gap-2 items-center">
                 <NInputNumber
                   v-model:value="salaryMinDisplay"
                   :min="0"
                   placeholder="如：10"
                   class="flex-1"
                 />
-                <span class="shrink-0 text-[12px] text-[#b89243]">,000.00/元</span>
+                <span class="text-[12px] text-[#b89243] shrink-0">,000.00/元</span>
               </div>
             </div>
             <div class="text-[13px] text-[#8a6b34] space-y-2">
               <span>最高期望薪资(千元)</span>
-              <div class="flex items-center gap-2">
+              <div class="flex gap-2 items-center">
                 <NInputNumber
                   v-model:value="salaryMaxDisplay"
                   :min="0"
                   placeholder="如：25"
                   class="flex-1"
                 />
-                <span class="shrink-0 text-[12px] text-[#b89243]">,000.00/元</span>
+                <span class="text-[12px] text-[#b89243] shrink-0">,000.00/元</span>
               </div>
             </div>
             <div class="text-[13px] text-[#8a6b34] space-y-2">
@@ -2438,28 +2438,28 @@ await useAsyncData(
                 :disabled="intentionForm.availableImmediately"
               />
               <label
-                class="mt-2 flex cursor-pointer items-center gap-2 text-[13px] text-[#6f5a31]"
+                class="text-[13px] text-[#6f5a31] mt-2 flex gap-2 cursor-pointer items-center"
               >
                 <input
                   v-model="intentionForm.availableImmediately"
                   type="checkbox"
-                  class="h-4 w-4 border-[#d8b96f] rounded text-[#ffa500]"
+                  class="text-[#ffa500] border-[#d8b96f] rounded h-4 w-4"
                 >
                 <span>随时到岗</span>
               </label>
             </div>
           </div>
-          <div class="mt-5 flex justify-end gap-3">
+          <div class="mt-5 flex gap-3 justify-end">
             <button
               type="button"
-              class="h-[44px] border border-[#eed39a] rounded-[14px] bg-white px-5 text-[14px] text-[#8b6418] font-semibold"
+              class="text-[14px] text-[#8b6418] font-semibold px-5 border border-[#eed39a] rounded-[14px] bg-white h-[44px]"
               @click="showIntentionModal = false"
             >
               取消
             </button>
             <button
               type="button"
-              class="h-[44px] rounded-[14px] border-none bg-[linear-gradient(135deg,#ffbe3b_0%,#ffa500_60%,#ea9400_100%)] px-5 text-[14px] text-white font-semibold"
+              class="text-[14px] text-white font-semibold px-5 rounded-[14px] border-none bg-[linear-gradient(135deg,#ffbe3b_0%,#ffa500_60%,#ea9400_100%)] h-[44px]"
               :disabled="isSaving"
               @click="saveIntention"
             >

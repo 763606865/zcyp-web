@@ -37,6 +37,16 @@ const jobsList = ref<any[]>([])
 const jobsLoading = ref(false)
 const submitting = ref(false)
 
+const companyForm = ref({
+  license_image: null as string | null,
+  license_display_image: null as string | null,
+  company_name: '北京气质云知识产权代理有限公司',
+  credit_code: '12345678008765432345678987654323455678',
+  company_scale: null as number | null,
+  company_nature: null as number | null,
+  industry: null as string | null,
+})
+
 async function loadData() {
   if (!userStore.authHeader)
     return
@@ -68,8 +78,12 @@ async function loadData() {
 async function loadCompanyProfile() {
   if (!userStore.authHeader)
     return
-  try { companyProfileData.value = await getCompanyProfile(userStore.authHeader) }
-  catch { companyProfileData.value = null }
+  try {
+    companyProfileData.value = await getCompanyProfile(userStore.authHeader)
+  }
+  catch {
+    companyProfileData.value = null
+  }
 }
 
 async function loadApplicationStatus() {
@@ -80,7 +94,10 @@ async function loadApplicationStatus() {
     applicationData.value = res?.application || null
     applied.value = true
   }
-  catch { applicationData.value = null; applied.value = false }
+  catch {
+    applicationData.value = null
+    applied.value = false
+  }
 }
 
 async function handleApply() {
@@ -112,16 +129,6 @@ function showGuideDialog() {
 }
 
 // ==================== Step1: 公司信息 ====================
-const companyForm = ref({
-  license_image: null as string | null,
-  license_display_image: null as string | null,
-  company_name: '北京气质云知识产权代理有限公司',
-  credit_code: '12345678008765432345678987654323455678',
-  company_scale: null as number | null,
-  company_nature: null as number | null,
-  industry: null as string | null,
-})
-
 const scaleOptions = [
   { label: '0-20人', value: 1 },
   { label: '20-99人', value: 2 },

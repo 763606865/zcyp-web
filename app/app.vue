@@ -129,7 +129,7 @@ useHead(() => ({
     <VitePwaManifest />
     <div
       v-if="globalNotice"
-      class="fixed left-1/2 top-5 z-[100] rounded-full bg-[#1f1a14] px-4 py-2 text-[13px] text-white shadow-[0_14px_30px_rgba(31,26,20,0.22)] -translate-x-1/2"
+      class="text-[13px] text-white px-4 py-2 rounded-full bg-[#1f1a14] shadow-[0_14px_30px_rgba(31,26,20,0.22)] left-1/2 top-5 fixed z-[100] -translate-x-1/2"
     >
       {{ globalNotice }}
     </div>
@@ -142,26 +142,26 @@ useHead(() => ({
   <Teleport to="body">
     <div
       v-if="showNewNotifyModal"
-      class="fixed inset-0 z-[200] flex items-center justify-center bg-[#24180c]/40 px-4"
+      class="px-4 bg-[#24180c]/40 flex items-center inset-0 justify-center fixed z-[200]"
       @click.self="showNewNotifyModal = false"
     >
-      <div class="max-w-[400px] w-full rounded-[24px] bg-white p-6 text-center shadow-[0_24px_64px_rgba(15,23,42,0.12)]">
-        <div class="i-carbon-notification-filled mx-auto text-5xl text-amber-500" />
-        <div class="mt-4 text-[18px] text-slate-900 font-semibold">
+      <div class="p-6 text-center rounded-[24px] bg-white max-w-[400px] w-full shadow-[0_24px_64px_rgba(15,23,42,0.12)]">
+        <div class="i-carbon-notification-filled text-5xl text-amber-500 mx-auto" />
+        <div class="text-[18px] text-slate-900 font-semibold mt-4">
           你有新的通知
         </div>
-        <p class="mt-2 text-[14px] text-slate-500">
+        <p class="text-[14px] text-slate-500 mt-2">
           共 {{ unreadCount }} 条未读通知
         </p>
         <div class="mt-6 flex gap-3">
           <button
-            class="flex-1 cursor-pointer border border-slate-200 rounded-[14px] bg-white px-4 py-2.5 text-[14px] text-slate-700 transition hover:bg-slate-50"
+            class="text-[14px] text-slate-700 px-4 py-2.5 border border-slate-200 rounded-[14px] bg-white flex-1 cursor-pointer transition hover:bg-slate-50"
             @click="showNewNotifyModal = false"
           >
             稍后查看
           </button>
           <button
-            class="flex-1 cursor-pointer rounded-[14px] border-none bg-slate-950 px-4 py-2.5 text-[14px] text-white transition hover:bg-slate-800"
+            class="text-[14px] text-white px-4 py-2.5 rounded-[14px] border-none bg-slate-950 flex-1 cursor-pointer transition hover:bg-slate-800"
             @click="showNewNotifyModal = false; router.push('/notifications')"
           >
             前往查看

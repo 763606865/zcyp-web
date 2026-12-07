@@ -1,13 +1,13 @@
 <script setup lang="ts">
-definePageMeta({
-  layout: 'home',
-  activeNav: '站点公告',
-})
-
 import type { CmsAdItem, HomeAnnouncementsPageData } from '~/types/recruitment'
 import { mockHomeAnnouncementsPageData } from '~/mock/recruitment'
 import { resolveAssetUrl } from '~/services/http'
 import { getHomeAnnouncementsPageData } from '~/services/recruitment'
+
+definePageMeta({
+  layout: 'home',
+  activeNav: '站点公告',
+})
 
 const activeBannerIndex = ref(0)
 
@@ -84,21 +84,21 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="bg-[#f1f3f8] pb-10">
-    <section class="relative h-[460px] overflow-hidden bg-[#d9ecff]">
+  <div class="pb-10 bg-[#f1f3f8]">
+    <section class="bg-[#d9ecff] h-[460px] relative overflow-hidden">
       <div class="h-full w-full">
         <component
           :is="currentBanner?.link_url ? 'a' : 'div'"
           :href="currentBanner?.link_url ? resolvePortalLinkUrl(currentBanner.link_url) : undefined"
           :target="resolvePortalLinkTarget(currentBanner?.target)"
           :rel="currentBanner?.link_url ? 'noopener noreferrer' : undefined"
-          class="block h-full w-full"
+          class="h-full w-full block"
         >
-          <img v-if="bannerImage" :src="bannerImage" :alt="currentBanner?.title || '公告页 Banner'" class="block h-full w-full object-cover">
+          <img v-if="bannerImage" :src="bannerImage" :alt="currentBanner?.title || '公告页 Banner'" class="h-full w-full block object-cover">
           <PortalBannerPlaceholder v-else title="公告专区" />
         </component>
 
-        <div v-if="banners.length > 1" class="absolute bottom-4 left-1/2 z-[2] flex items-center justify-center gap-2 -translate-x-1/2">
+        <div v-if="banners.length > 1" class="flex gap-2 items-center bottom-4 left-1/2 justify-center absolute z-[2] -translate-x-1/2">
           <button
             v-for="(item, index) in banners"
             :key="item.id"
@@ -111,18 +111,18 @@ onBeforeUnmount(() => {
       </div>
     </section>
 
-    <section class="mx-auto mt-10 grid max-w-[1200px] gap-4 px-4 lg:grid-cols-[minmax(0,1fr)_412px] lg:px-0">
-      <article class="rounded-[6px] bg-white px-6 py-5">
+    <section class="mx-auto mt-10 px-4 gap-4 grid max-w-[1200px] lg:px-0 lg:grid-cols-[minmax(0,1fr)_412px]">
+      <article class="px-6 py-5 rounded-[6px] bg-white">
         <div class="mb-4 flex items-center justify-between">
           <h1 class="text-[22px] text-[#222] font-semibold">
             招聘公告
           </h1>
           <NuxtLink to="/announcements/list" class="text-[14px] text-[#8d93b0] no-underline hover:text-[#ff9f00]">
-            更多招聘 <span class="i-carbon-chevron-right inline-block align-middle" />
+            更多招聘 <span class="i-carbon-chevron-right align-middle inline-block" />
           </NuxtLink>
         </div>
-        <div class="mb-4 flex items-center justify-between rounded-[4px] bg-[#f4f5f8] px-4 py-2 text-[14px] text-[#666]">
-          <span class="inline-flex items-center gap-2">
+        <div class="text-[14px] text-[#666] mb-4 px-4 py-2 rounded-[4px] bg-[#f4f5f8] flex items-center justify-between">
+          <span class="inline-flex gap-2 items-center">
             <span class="i-carbon-information-filled text-[#666]" />
             点击公告进入查看详细信息，可通过链接跳转直接报名
           </span>
@@ -133,83 +133,89 @@ onBeforeUnmount(() => {
             v-for="(item, index) in latestAnnouncements"
             :key="item.id"
             :to="`/announcements/${item.id}`"
-            class="grid items-center gap-4 border-b border-[#eef0f3] px-0 py-4 no-underline transition lg:grid-cols-[96px_minmax(0,1fr)_116px] hover:bg-[#fffaf2]"
+            class="px-0 py-4 border-b border-[#eef0f3] no-underline gap-4 grid transition items-center hover:bg-[#fffaf2] lg:grid-cols-[96px_minmax(0,1fr)_116px]"
           >
-            <div class="h-8 flex items-center justify-center rounded-[4px] text-[14px]" :class="getAnnouncementStatus(index).className">
+            <div class="text-[14px] rounded-[4px] flex h-8 items-center justify-center" :class="getAnnouncementStatus(index).className">
               {{ getAnnouncementStatus(index).label }}
             </div>
-            <div class="truncate text-[16px] text-[#222]">
+            <div class="text-[16px] text-[#222] truncate">
               {{ item.title }}
             </div>
-            <div class="text-right text-[14px] text-[#999]">
+            <div class="text-[14px] text-[#999] text-right">
               {{ formatDate(item.published_at) }}
             </div>
           </NuxtLink>
         </div>
-        <div class="mt-6 flex items-center justify-end gap-2">
-          <button class="h-8 w-8 border border-[#d8dbe2] bg-white text-[#999]">‹</button>
+        <div class="mt-6 flex gap-2 items-center justify-end">
+          <button class="text-[#999] border border-[#d8dbe2] bg-white h-8 w-8">
+            ‹
+          </button>
           <button
             v-for="page in pageNumbers"
             :key="page"
-            class="h-8 w-8 border text-[14px]"
+            class="text-[14px] border h-8 w-8"
             :class="page === currentPage ? 'border-[#ff9f00] bg-[#ff9f00] text-white' : 'border-[#d8dbe2] bg-white text-[#666]'"
             @click="currentPage = page"
           >
             {{ page }}
           </button>
-          <button class="h-8 w-8 border border-[#d8dbe2] bg-white text-[#999]">›</button>
-          <span class="ml-4 text-[14px] text-[#666]">跳转</span>
-          <input class="h-8 w-[58px] border border-[#d8dbe2] px-2 text-center text-[14px]" value="5">
+          <button class="text-[#999] border border-[#d8dbe2] bg-white h-8 w-8">
+            ›
+          </button>
+          <span class="text-[14px] text-[#666] ml-4">跳转</span>
+          <input class="text-[14px] px-2 text-center border border-[#d8dbe2] h-8 w-[58px]" value="5">
           <span class="text-[14px] text-[#666]">页</span>
         </div>
       </article>
 
       <aside class="space-y-4">
-        <div v-for="card in sideCards" :key="card.title" class="rounded-[6px] bg-white px-6 py-5">
+        <div v-for="card in sideCards" :key="card.title" class="px-6 py-5 rounded-[6px] bg-white">
           <h2 class="text-[22px] text-[#222] font-semibold">
             {{ card.title.includes('政府') ? '政府单位招考' : '国企、央企、事业单位公开招考' }}
           </h2>
-          <div class="mt-5 flex min-h-[154px] items-center justify-between overflow-hidden rounded-[10px] px-8 py-6" :class="card.tone === 'warm' ? 'bg-[#fff3df]' : 'bg-[#e4f2ff]'">
+          <div class="mt-5 px-8 py-6 rounded-[10px] flex min-h-[154px] items-center justify-between overflow-hidden" :class="card.tone === 'warm' ? 'bg-[#fff3df]' : 'bg-[#e4f2ff]'">
             <div class="max-w-[190px]">
               <strong class="text-[20px]" :class="card.tone === 'warm' ? 'text-[#7a4e12]' : 'text-[#173a65]'">{{ card.title }}</strong>
-              <p class="mt-2 text-[16px] leading-7" :class="card.tone === 'warm' ? 'text-[#7a6142]' : 'text-[#3f5f82]'">{{ card.desc }}</p>
-              <NuxtLink to="/announcements/list" class="mt-4 inline-block text-[16px] text-[#ff9f00] no-underline">
+              <p class="text-[16px] leading-7 mt-2" :class="card.tone === 'warm' ? 'text-[#7a6142]' : 'text-[#3f5f82]'">
+                {{ card.desc }}
+              </p>
+              <NuxtLink to="/announcements/list" class="text-[16px] text-[#ff9f00] mt-4 no-underline inline-block">
                 {{ card.action }}
               </NuxtLink>
             </div>
             <img v-if="card.image" :src="card.image" :alt="card.title" class="h-[108px] w-[108px] object-contain">
-            <div v-else class="h-[104px] w-[104px] rounded-[16px]" :class="card.tone === 'warm' ? 'bg-[linear-gradient(135deg,#ffe2c2,#ffb58e)]' : 'bg-[linear-gradient(135deg,#b7d7ff,#6ea8ff)]'" />
+            <div v-else class="rounded-[16px] h-[104px] w-[104px]" :class="card.tone === 'warm' ? 'bg-[linear-gradient(135deg,#ffe2c2,#ffb58e)]' : 'bg-[linear-gradient(135deg,#b7d7ff,#6ea8ff)]'" />
           </div>
         </div>
       </aside>
     </section>
 
-    <section class="mx-auto mt-6 max-w-[1200px] px-4 lg:px-0">
-      <div class="rounded-[6px] bg-white px-6 py-5">
+    <section class="mx-auto mt-6 px-4 max-w-[1200px] lg:px-0">
+      <div class="px-6 py-5 rounded-[6px] bg-white">
         <div class="mb-5 flex items-center justify-between">
           <h2 class="text-[22px] text-[#222] font-semibold">
             政府专项招聘
           </h2>
           <NuxtLink to="/announcements/list" class="text-[14px] text-[#8d93b0] no-underline hover:text-[#ff9f00]">
-            更多招聘 <span class="i-carbon-chevron-right inline-block align-middle" />
+            更多招聘 <span class="i-carbon-chevron-right align-middle inline-block" />
           </NuxtLink>
         </div>
 
-        <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <div class="gap-4 grid lg:grid-cols-4 md:grid-cols-2">
           <NuxtLink
             v-for="item in featuredProjects"
             :key="item.id"
             :to="`/announcements/${item.id}`"
-            class="block no-underline"
+            class="no-underline block"
           >
-            <div class="h-[140px] overflow-hidden rounded-[4px] bg-[linear-gradient(135deg,#0044cc_0%,#1677ff_58%,#68d6ff_100%)]">
+            <div class="rounded-[4px] bg-[linear-gradient(135deg,#0044cc_0%,#1677ff_58%,#68d6ff_100%)] h-[140px] overflow-hidden">
               <img v-if="adItems[0]?.image" :src="resolveAssetUrl(adItems[0].image)" :alt="item.title" class="h-full w-full object-cover">
             </div>
             <div class="mt-3">
-              <div class="truncate text-[16px] text-[#222]">
+              <div class="text-[16px] text-[#222] truncate">
                 {{ item.title }}
               </div>
-              <div class="mt-1 text-[14px] text-[#999]">
+              <div class="text-[14px] text-[#999] mt-1">
                 {{ formatDate(item.published_at) }}
               </div>
             </div>

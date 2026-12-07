@@ -157,12 +157,6 @@ const ecoCards = [
   { img: 'box3-img13.png', title: '中测高科考务硬件科技产品', desc: '覆盖考试考务全场景的安防检测设备体系', link: `${LANDING_HUB_BASE}/product?source=zcyp` },
 ]
 
-const ecoWide = {
-  img: 'box3-img11.png',
-  title: '更多服务生态敬请期待',
-  desc: '专注人力资源测评的科技型、学术型服务品牌，为机关事业单位、国有企业招聘考试提供人才测评、人事考试命题与考务技术支持，覆盖全国 32 个省市。',
-}
-
 const { openEcosystemApp } = useEcosystemAppLink()
 
 // 生态卡片「查看详情」：带 appCode 的应用已登录时携带中台 ticket 新窗口打开，未登录直接跳转，其余直接跳转

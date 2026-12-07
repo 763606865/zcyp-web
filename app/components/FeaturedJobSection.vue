@@ -63,34 +63,34 @@ function getCompanyInitial(job: TalentJobItem) {
 </script>
 
 <template>
-  <section class="rounded-[6px] bg-white px-6 py-6">
+  <section class="px-6 py-6 rounded-[6px] bg-white">
     <h2 class="text-[18px] text-slate-900 font-semibold">
       {{ title }}
     </h2>
-    <div class="mt-5 grid gap-4 md:grid-cols-3">
+    <div class="mt-5 gap-4 grid md:grid-cols-3">
       <NuxtLink
         v-for="item in props.jobs"
         :key="item.id"
         :to="`/jobs/${item.id}`"
-        class="rounded-[4px] border border-slate-100 px-4 py-4 no-underline hover:border-[#ff9f00]"
+        class="px-4 py-4 border border-slate-100 rounded-[4px] no-underline hover:border-[#ff9f00]"
       >
-        <div class="flex items-center justify-between gap-3">
-          <span class="truncate text-[16px] text-slate-900 font-semibold">{{ item.title }}</span>
-          <span class="max-w-[118px] shrink-0 truncate text-right text-[15px] text-[#ff9f00] font-semibold">{{ getSalaryLabel(item) }}</span>
+        <div class="flex gap-3 items-center justify-between">
+          <span class="text-[16px] text-slate-900 font-semibold truncate">{{ item.title }}</span>
+          <span class="text-[15px] text-[#ff9f00] font-semibold text-right shrink-0 max-w-[118px] truncate">{{ getSalaryLabel(item) }}</span>
         </div>
         <div class="mt-3 flex gap-2">
-          <span class="rounded bg-slate-100 px-2 py-1 text-[12px] text-slate-500">{{ formatExperience(item) }}</span>
-          <span class="rounded bg-slate-100 px-2 py-1 text-[12px] text-slate-500">{{ item.education_level_label || '不限' }}</span>
+          <span class="text-[12px] text-slate-500 px-2 py-1 rounded bg-slate-100">{{ formatExperience(item) }}</span>
+          <span class="text-[12px] text-slate-500 px-2 py-1 rounded bg-slate-100">{{ item.education_level_label || '不限' }}</span>
         </div>
-        <div class="mt-4 flex items-center gap-2 text-[13px] text-slate-500">
-          <span class="h-5 w-8 flex shrink-0 items-center justify-center overflow-hidden rounded bg-slate-100 text-[10px] text-blue-600">
+        <div class="text-[13px] text-slate-500 mt-4 flex gap-2 items-center">
+          <span class="text-[10px] text-blue-600 rounded bg-slate-100 flex shrink-0 h-5 w-8 items-center justify-center overflow-hidden">
             <img v-if="getCompanyLogo(item)" :src="getCompanyLogo(item)" :alt="`${getCompanyName(item)}logo`" class="h-full w-full object-contain">
             <span v-else>{{ getCompanyInitial(item) }}</span>
           </span>
           <span class="truncate">{{ getCompanyName(item) }}</span>
         </div>
       </NuxtLink>
-      <div v-if="props.jobs.length === 0" class="col-span-full py-8 text-center text-[14px] text-slate-400">
+      <div v-if="props.jobs.length === 0" class="text-[14px] text-slate-400 py-8 text-center col-span-full">
         {{ emptyText }}
       </div>
     </div>

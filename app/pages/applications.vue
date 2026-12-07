@@ -1,14 +1,14 @@
 <script setup lang="ts">
-definePageMeta({
-  layout: 'home',
-  middleware: ['auth', 'identity-required'],
-})
-
 import type { ApplicationItem } from '~/services/application'
 import { getApplications, withdrawApplication } from '~/services/application'
 import { ApiRequestError } from '~/services/http'
 import { useMetaStore } from '~/stores/meta'
 import { pushGlobalNotice } from '~/utils/notice'
+
+definePageMeta({
+  layout: 'home',
+  middleware: ['auth', 'identity-required'],
+})
 
 const userStore = useUserStore()
 const metaStore = useMetaStore()
@@ -25,14 +25,6 @@ const statusColors: Record<number, string> = {
   4: 'bg-red-50 text-red-600',
   5: 'bg-slate-100 text-slate-500',
 }
-
-const pageNumbers = computed(() => {
-  const pages: number[] = []
-  const start = Math.max(1, currentPage.value - 2)
-  const end = Math.min(lastPage.value, start + 4)
-  for (let i = start; i <= end; i++) pages.push(i)
-  return pages
-})
 
 async function loadList() {
   if (!userStore.authHeader)
@@ -63,8 +55,15 @@ const { data: applicationsData, pending: isLoading, refresh: refreshApplications
 )
 
 const list = computed<ApplicationItem[]>(() => applicationsData.value?.data || [])
-const total = computed(() => applicationsData.value?.total || 0)
 const lastPage = computed(() => applicationsData.value?.last_page || 1)
+const pageNumbers = computed(() => {
+  const pages: number[] = []
+  const start = Math.max(1, currentPage.value - 2)
+  const end = Math.min(lastPage.value, start + 4)
+  for (let i = start; i <= end; i++)
+    pages.push(i)
+  return pages
+})
 
 watch(applicationsData, (value) => {
   if (value?.current_page)
@@ -94,61 +93,61 @@ function goToPage(p: number) {
 </script>
 
 <template>
-  <div class="mx-auto max-w-7xl w-full px-5 py-10 lg:px-8 lg:py-12">
+  <div class="mx-auto px-5 py-10 max-w-7xl w-full lg:px-8 lg:py-12">
     <div class="flex items-center justify-between">
       <div>
         <h1 class="text-3xl text-slate-950 font-bold">
           我的投递
         </h1>
-        <p class="mt-2 text-sm text-slate-500">
+        <p class="text-sm text-slate-500 mt-2">
           查看和管理已投递的职位。
         </p>
       </div>
-      <NuxtLink to="/jobs" class="inline-flex items-center border border-slate-300 rounded-full px-5 py-2 text-sm text-slate-700 no-underline transition hover:border-slate-900">
+      <NuxtLink to="/jobs" class="text-sm text-slate-700 px-5 py-2 border border-slate-300 rounded-full no-underline inline-flex transition items-center hover:border-slate-900">
         浏览职位
       </NuxtLink>
     </div>
 
-    <div v-if="errorMessage" class="mt-6 border border-red-200 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600">
+    <div v-if="errorMessage" class="text-sm text-red-600 mt-6 px-4 py-3 border border-red-200 rounded-xl bg-red-50">
       {{ errorMessage }}
     </div>
 
-    <div class="mt-6 rounded-[2rem] bg-white p-6 shadow-[0_24px_80px_rgba(15,23,42,0.08)] lg:p-8">
-      <div v-if="isLoading" class="py-16 text-center text-sm text-slate-500">
+    <div class="mt-6 p-6 rounded-[2rem] bg-white shadow-[0_24px_80px_rgba(15,23,42,0.08)] lg:p-8">
+      <div v-if="isLoading" class="text-sm text-slate-500 py-16 text-center">
         加载中...
       </div>
-      <div v-else-if="list.length === 0" class="py-16 text-center text-sm text-slate-500">
+      <div v-else-if="list.length === 0" class="text-sm text-slate-500 py-16 text-center">
         暂无投递记录。
-        <NuxtLink to="/jobs" class="ml-1 text-amber-600 underline">
+        <NuxtLink to="/jobs" class="text-amber-600 ml-1 underline">
           浏览全部职位
         </NuxtLink>
       </div>
       <div v-else class="space-y-4">
-        <div v-for="app in list" :key="app.id" class="border border-slate-200 rounded-xl p-5 transition hover:border-slate-400">
-          <div class="flex items-start justify-between gap-4">
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-3">
+        <div v-for="app in list" :key="app.id" class="p-5 border border-slate-200 rounded-xl transition hover:border-slate-400">
+          <div class="flex gap-4 items-start justify-between">
+            <div class="flex-1 min-w-0">
+              <div class="flex gap-3 items-center">
                 <h3 class="text-lg text-slate-950 font-semibold">
                   {{ app.job?.title || '未知职位' }}
                 </h3>
-                <span class="rounded-full px-2.5 py-0.5 text-xs font-medium" :class="statusColors[app.status] || 'bg-slate-100 text-slate-600'">
+                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full" :class="statusColors[app.status] || 'bg-slate-100 text-slate-600'">
                   {{ statusOptions[app.status] || '未知' }}
                 </span>
               </div>
-              <p class="mt-1 text-sm text-slate-500">
+              <p class="text-sm text-slate-500 mt-1">
                 {{ app.company?.name || '未知企业' }}
                 <span v-if="app.job?.city_code"> · {{ metaStore.buildAreaLabel(app.job.city_code || '') }}</span>
               </p>
-              <div v-if="app.applied_at" class="mt-2 text-xs text-slate-400">
+              <div v-if="app.applied_at" class="text-xs text-slate-400 mt-2">
                 投递时间：{{ app.applied_at }}
                 <span v-if="app.withdrawn_at"> · 撤回时间：{{ app.withdrawn_at }}</span>
               </div>
             </div>
-            <div class="shrink-0 text-right">
+            <div class="text-right shrink-0">
               <div v-if="app.job?.salary_min" class="text-lg text-amber-600 font-semibold">
                 {{ app.job.salary_min }}-{{ app.job.salary_max }}{{ app.job.salary_unit === 1 ? '元/月' : app.job.salary_unit === 2 ? '元/日' : app.job.salary_unit === 3 ? '元/时' : '' }}
               </div>
-              <button v-if="app.status !== 5" class="mt-2 border border-red-200 rounded-full px-4 py-1.5 text-xs text-red-500 transition hover:bg-red-50" @click="handleWithdraw(app.id)">
+              <button v-if="app.status !== 5" class="text-xs text-red-500 mt-2 px-4 py-1.5 border border-red-200 rounded-full transition hover:bg-red-50" @click="handleWithdraw(app.id)">
                 撤回
               </button>
             </div>
@@ -157,18 +156,18 @@ function goToPage(p: number) {
       </div>
     </div>
 
-    <div v-if="lastPage > 1 && !isLoading" class="mt-6 flex items-center justify-center gap-2">
-      <button class="rounded-full bg-white px-4 py-2 text-sm text-slate-600 ring-1 ring-slate-200 disabled:opacity-40" :disabled="currentPage <= 1" @click="goToPage(currentPage - 1)">
+    <div v-if="lastPage > 1 && !isLoading" class="mt-6 flex gap-2 items-center justify-center">
+      <button class="text-sm text-slate-600 px-4 py-2 rounded-full bg-white ring-1 ring-slate-200 disabled:opacity-40" :disabled="currentPage <= 1" @click="goToPage(currentPage - 1)">
         上一页
       </button>
       <button
-        v-for="p in pageNumbers" :key="p" class="rounded-full px-4 py-2 text-sm ring-1 transition"
+        v-for="p in pageNumbers" :key="p" class="text-sm px-4 py-2 rounded-full ring-1 transition"
         :class="p === currentPage ? 'bg-slate-950 text-white' : 'bg-white text-slate-600 ring-slate-200 hover:bg-slate-50'"
         @click="goToPage(p)"
       >
         {{ p }}
       </button>
-      <button class="rounded-full bg-white px-4 py-2 text-sm text-slate-600 ring-1 ring-slate-200 disabled:opacity-40" :disabled="currentPage >= lastPage" @click="goToPage(currentPage + 1)">
+      <button class="text-sm text-slate-600 px-4 py-2 rounded-full bg-white ring-1 ring-slate-200 disabled:opacity-40" :disabled="currentPage >= lastPage" @click="goToPage(currentPage + 1)">
         下一页
       </button>
     </div>
